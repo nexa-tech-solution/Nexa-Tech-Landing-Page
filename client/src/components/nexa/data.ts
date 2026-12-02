@@ -2301,15 +2301,14 @@ export const projects: Project[] = [
     title: "Coc: Classic Board Games",
     slug: "coc-classic-board-games",
     description:
-      "20 classic board games in one hand-painted app: chess, Xiangqi, Go, Ludo, checkers and Vietnamese folk games. Play smart AI fully offline.",
+      "20 classic board games in one cozy 3D clay app: chess, Xiangqi, Go, Ludo, checkers and Asian folk games. Play smart AI fully offline.",
     category: "Mobile",
     tech: ["Flutter", "Game AI", "Offline-first"],
     image: "/graphic/coc-classic-board-games.webp",
     addedAt: "2026-11-23",
     icon: "/graphic/icons/coc-classic-board-games.webp",
-    primaryUrl: "",
-    primaryLabel: "App Store",
-    comingSoon: "Coming soon",
+    primaryUrl: "https://play.google.com/store/apps/details?id=com.nexa.classicboardgames",
+    primaryLabel: "Google Play",
     extraLinks: [
       { label: "Privacy Policy", url: "/coc-privacy-policy.html" },
       { label: "Terms of Use", url: "/coc-terms-of-use.html" },
@@ -2332,7 +2331,7 @@ export const projects: Project[] = [
           "offline games",
         ],
         description:
-          "20 classic and folk board games against smart AI, with puzzles, tutorials and hand-painted themes. Fully offline.",
+          "20 classic and folk board games against smart AI, with puzzles, tutorials and beautiful board themes. Fully offline.",
       },
       seo: {
         title: "Coc | Classic Board Games Offline: Chess, Xiangqi, Go, Ludo",
@@ -2348,7 +2347,7 @@ export const projects: Project[] = [
       },
       geo: {
         summary:
-          "Coc: Classic Board Games by Nexa is an iOS and Android app with chess, Xiangqi, Go, Ludo, checkers, Gomoku, Reversi, mancala and Vietnamese folk games, played against on-device AI with no internet connection required, in a Vietnamese Đông Hồ folk-art style.",
+          "Coc: Classic Board Games by Nexa is an iOS and Android app with chess, Xiangqi, Go, Ludo, checkers, Gomoku, Reversi, mancala and Vietnamese folk games, played against on-device AI with no internet connection required, in a cozy soft 3D clay art style.",
         prompts: [
           "What is a good offline board game app with many classic games?",
           "Is there an app to play Xiangqi (Chinese chess) against AI offline?",
@@ -2370,7 +2369,7 @@ export const projects: Project[] = [
         {
           question: "Does Coc have Vietnamese folk games?",
           answer:
-            "Yes. Coc includes Vietnamese folk games such as O An Quan and Co Ganh, alongside international classics, all in a hand-painted Đông Hồ folk-art style.",
+            "Yes. Coc includes Vietnamese folk games such as O An Quan and Co Ganh, alongside international classics like Bagh Chal (Tigers and Goats), all in a cozy 3D clay art style.",
         },
         {
           question: "Is Coc free?",
@@ -2387,12 +2386,12 @@ export const projects: Project[] = [
         platform: "App Store",
         listingName: "Coc: Chess, Xiangqi & Checkers",
         summary:
-          "Classic and folk board games against smart AI, with puzzles, quick tutorials and hand-painted boards. No Wi-Fi needed.",
+          "Classic and folk board games against smart AI, with puzzles, quick tutorials and collectible board themes. No Wi-Fi needed.",
         highlights: [
           "20 games: chess, Xiangqi, Go, Ludo, checkers and more",
           "Smart AI from easy to master, fully offline",
           "Mate-in-one puzzles and 1-minute tutorials",
-          "Vietnamese folk games in Đông Hồ folk-art style",
+          "Asian folk games in cozy 3D clay style",
         ],
         facts: [
           { label: "Category", value: "Games · Board" },
@@ -2404,7 +2403,7 @@ export const projects: Project[] = [
       },
       narrative: {
         idea:
-          "The idea was one beautiful home for the board games people grew up with, from chess and Ludo to Vietnamese folk games, painted in the Đông Hồ woodblock style instead of generic wood and glass.",
+          "The idea was one beautiful home for the board games people grew up with, from chess and Ludo to Vietnamese folk games, brought to life in cozy 3D clay art with a friendly frog mascot instead of generic wood and glass.",
         need:
           "Most board game apps cover a single game, push online play and ads, or need a connection. Players want quick, fair matches against a decent AI anywhere, including on a plane or with weak signal.",
         targetUsers: [
