@@ -371,3 +371,7 @@
 }
 @keyframes scene-draw { from { stroke-dasharray: 400; stroke-dashoffset: 400; } to { stroke-dasharray: 400; stroke-dashoffset: 0; } }
 .scene-draw { animation: scene-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Story book page turn (StoryBook). */
+@keyframes book-flip-next { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes book-flip-prev { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }

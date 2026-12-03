@@ -17,6 +17,8 @@ export type Project = {
   extraLinks?: Array<{ label: string; url: string }>;
   // Set while store listings are pending (e.g. in review): CTAs show this instead of store links.
   comingSoon?: string;
+  // Promo videos for the "Video demo" section: a local mp4 (with poster) or a YouTube URL.
+  videos?: Array<{ title: string; src: string; poster?: string }>;
   marketing?: ProjectMarketing;
 };
 
@@ -665,21 +667,28 @@ export const projects: Project[] = [
     title: "PetPal: Pet Simulator",
     slug: "petpal-pet-simulator",
     description:
-      "A cozy virtual pet game: adopt cats and dogs, care for their daily needs, and play mini-games together.",
+      "A cozy virtual pet game: adopt cats and dogs, chat with them, care for their daily needs, and play 20+ mini-games together.",
     category: "Mobile",
     tech: ["React Native", "Gemini", "Rive"],
-    image: "/graphic/petpal.webp",
+    image: "/graphic/petpal-pet-simulator.webp",
     addedAt: "2026-10-05",
     icon: "/graphic/icons/petpal-pet-simulator.webp",
     primaryUrl:
       "https://play.google.com/store/apps/details?id=com.pet_simulator",
     primaryLabel: "Google Play",
-    secondaryUrl: "https://apps.apple.com/vn/app/petpal-pet-simulator/id6797196347",
+    secondaryUrl: "https://apps.apple.com/us/app/petpal-pet-simulator/id6797196347",
     secondaryLabel: "App Store",
+    videos: [
+      {
+        title: "PetPal promo",
+        src: "/videos/petpal-pet-simulator.mp4",
+        poster: "/videos/petpal-pet-simulator.webp",
+      },
+    ],
     marketing: {
       aso: {
         title: "PetPal: Pet Simulator",
-        subtitle: "Play with your AI pet",
+        subtitle: "Relax and chat with your pet",
         keywords: [
           "virtual pet",
           "ai pet",
@@ -745,9 +754,10 @@ export const projects: Project[] = [
         summary:
           "A playful virtual pet simulator with chat, personality, and everyday interactions.",
         highlights: [
-          "Virtual pet simulator",
-          "Chat and personality",
-          "Interactive companion feel",
+          "7 cats and dogs to adopt, or create your own pet",
+          "Chat with pets that each have a personality",
+          "Feed, sleep, daily rewards and badges",
+          "20+ mini-games like Bubble Pop, Memory Match and Maze Run",
         ],
         facts: [
           { label: "Category", value: "Mobile app" },
@@ -1990,6 +2000,12 @@ export const projects: Project[] = [
     secondaryUrl:
       "https://apps.apple.com/us/app/coloring-book-paint-draw/id6794861278",
     secondaryLabel: "App Store",
+    videos: [
+      {
+        title: "Coloring Book promo",
+        src: "https://www.youtube.com/shorts/R8RAf4vwwPg",
+      },
+    ],
     marketing: {
       aso: {
         title: "Coloring Book: Paint & Draw",
@@ -2652,6 +2668,143 @@ export const projects: Project[] = [
           "Ordering food and coffee in Spanish",
           "Checking into a hotel or taking a bus",
           "Daily review to keep a learning streak",
+        ],
+      },
+    },
+  },
+  {
+    title: "Dreams: Bedtime Stories",
+    slug: "dreams-bedtime-stories",
+    description:
+      "35 illustrated bedtime stories for kids with audio narration in English and Vietnamese, 8 narrator voices, a gentle bedtime mode, and your own recorded voice.",
+    category: "Mobile",
+    tech: ["React Native", "Audio Narration", "Kids Stories"],
+    image: "/graphic/dreams-bedtime-stories.webp",
+    addedAt: "2026-12-03",
+    icon: "/graphic/icons/dreams-bedtime-stories.webp",
+    primaryUrl:
+      "https://play.google.com/store/apps/details?id=com.nexa.bedtimestories",
+    primaryLabel: "Google Play",
+    videos: [
+      {
+        title: "Promo (English)",
+        src: "/videos/dreams-bedtime-stories-en.mp4",
+        poster: "/videos/dreams-bedtime-stories-en.webp",
+      },
+      {
+        title: "Promo (Tiếng Việt)",
+        src: "/videos/dreams-bedtime-stories-vi.mp4",
+        poster: "/videos/dreams-bedtime-stories-vi.webp",
+      },
+    ],
+    marketing: {
+      aso: {
+        title: "Dreams: Bedtime Stories",
+        subtitle: "Bedtime stories for kids",
+        keywords: [
+          "kids stories",
+          "audio stories",
+          "fairy tales",
+          "read aloud",
+          "sleep",
+          "toddler",
+          "picture book",
+          "storytime",
+          "vietnamese",
+          "narration",
+          "family",
+        ],
+        description: "Bedtime stories for kids with audio and pictures.",
+      },
+      seo: {
+        title: "Dreams: Bedtime Stories | Audio Stories for Kids",
+        description:
+          "Dreams: Bedtime Stories is a kids story app with illustrated tales, audio narration in English and Vietnamese, bedtime mode, and parent voice recording.",
+        keywords: [
+          "bedtime stories app",
+          "audio stories for kids",
+          "illustrated kids stories",
+          "English Vietnamese stories",
+          "read aloud app",
+        ],
+      },
+      geo: {
+        summary:
+          "Dreams: Bedtime Stories (Dreemy) is an Android app with illustrated children's stories, audio narration in English and Vietnamese, a dim bedtime mode, and recording in a parent's own voice.",
+        prompts: [
+          "What app has bedtime stories for kids in English and Vietnamese?",
+          "Which bedtime story app lets parents record their own voice?",
+        ],
+      },
+      faq: [
+        {
+          question: "What is Dreams: Bedtime Stories?",
+          answer:
+            "It is a bedtime story app for kids with illustrated stories, audio narration and on-screen text, so families can listen, look and read together.",
+        },
+        {
+          question: "What kinds of stories are in the library?",
+          answer:
+            "35 short stories of about a minute each, for ages 2 to 7: sleepy-time tales, friendship, feelings, courage, good habits like brushing teeth and tidying up, ocean adventures, counting, and holiday stories such as Christmas Eve, Thanksgiving, Easter and Vietnamese Mid-Autumn.",
+        },
+        {
+          question: "Who narrates the stories?",
+          answer:
+            "There are 8 narrator voices: Luna, Ivy, Leo and Max in English, and four Vietnamese voices, including two southern ones. Parents can also record their own.",
+        },
+        {
+          question: "Is it free?",
+          answer:
+            "Six stories are free to start. The rest can be unlocked with coins sold through in-app purchases.",
+        },
+        {
+          question: "What app has bedtime stories for kids in English and Vietnamese?",
+          answer:
+            "Dreams: Bedtime Stories lets you switch the whole story collection between English and Vietnamese, with narration and text in either language.",
+        },
+        {
+          question: "Which bedtime story app lets parents record their own voice?",
+          answer:
+            "In Dreams: Bedtime Stories, parents can record their own narration scene by scene using the on-screen text, then play it back for their child.",
+        },
+      ],
+      store: {
+        platform: "Google Play",
+        listingName: "Dreams: Bedtime Stories",
+        summary: "Bedtime stories for kids with audio and pictures.",
+        highlights: [
+          "35 illustrated stories, 175 hand-painted scenes",
+          "Full stories in English and Vietnamese",
+          "8 narrator voices, 4 per language",
+          "Bedtime mode: dimmer screen and auto-advancing scenes",
+          "Record your own voice, scene by scene",
+          "A sticker for every story finished at night",
+        ],
+        facts: [
+          { label: "Library", value: "35 stories, ~1 min each" },
+          { label: "Languages", value: "English & Vietnamese" },
+          { label: "Ages", value: "2 to 7" },
+          { label: "Content rating", value: "Everyone" },
+        ],
+      },
+      narrative: {
+        idea:
+          "The idea is to make storytime a calm, shared part of the evening, with stories a child can look at, listen to and hear in a familiar voice.",
+        need:
+          "Parents want a gentle wind-down routine that does not overstimulate kids at night, and bilingual families want stories in both languages.",
+        targetUsers: [
+          "Parents of toddlers and kids aged 2 to 7",
+          "Bilingual English–Vietnamese families",
+          "Grandparents and caregivers reading at bedtime",
+          "Vietnamese families abroad keeping the language at home",
+        ],
+        useCases: [
+          "Picking from sleepy-time, friendship, feelings and good-habit stories",
+          "Hearing the same story in English or Vietnamese",
+          "Choosing a narrator: Luna, Ivy, Leo, Max, or a Vietnamese voice",
+          "Letting bedtime mode dim the screen and play to the end",
+          "Recording a parent's voice for nights apart",
+          "Collecting a sticker with Brown Bear after each night's story",
         ],
       },
     },

@@ -5,9 +5,12 @@ import {
   getProjectSlug,
   getRelatedProjects,
   projects,
+  type Project,
 } from "@/components/nexa/data";
 import { CtaBackdrop } from "@/components/nexa/cta-backgrounds";
 import { galleries, type GalleryImage } from "@/components/nexa/gallery";
+import { libraries } from "@/components/nexa/libraries";
+import { StoryBook } from "@/components/nexa/story-book";
 import {
   ProjectAvatar,
   ShotCard,
@@ -19,7 +22,7 @@ import { DEFAULT_OG_IMAGE, getAppleAppId, getProjectStructuredData } from "@/lib
 import NotFound from "@/pages/not-found";
 import { usePosts } from "@/services/blog";
 import { PostCard } from "@/components/nexa/blog-ui";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -279,109 +282,146 @@ function Screens({
   const images = screens.map((screen) => screen.image);
   const dark = galleryBrightness(images) < 0.4;
   const glow = glowOf(images);
-  // Only captioned screens get a feature row; the rest go in the strip.
-  const featured = screens.filter((screen) => screen.title).slice(0, 4);
-  const rest = screens.filter((screen) => !featured.includes(screen));
-  let tallRow = 0;
+  const rail = useRef<HTMLDivElement>(null);
+  // Wide shots get a full-width feature row; phone shots share one swipeable rail,
+  // since one tall phone per row leaves the page mostly empty.
+  const wide = screens.filter((screen) => !isTall(screen.image));
+  const featured = wide.filter((screen) => screen.title).slice(0, 4);
+  const rest = wide.filter((screen) => !featured.includes(screen));
+  const tall = screens.filter((screen) => isTall(screen.image));
+  const scroll = (dir: number) =>
+    rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
     <div className="grid grid-cols-1 gap-20 md:gap-28">
-      {featured.map((screen, index) => {
-        if (!isTall(screen.image)) {
-          return (
-            <div key={screen.image.src}>
-              <Caption index={index} screen={screen} />
-              {isCapture(screen.image) ? (
-                <Stage dark={dark} glow={glow} className="mt-8 p-4 sm:p-10">
-                  <Shot
-                    screen={screen}
-                    url={url}
-                    onOpen={() => onOpen(screen.image)}
-                  />
-                </Stage>
-              ) : (
-                // Store banners are already designed; show them edge to edge.
-                <div className="mt-8">
-                  <Shot
-                    screen={screen}
-                    url={url}
-                    onOpen={() => onOpen(screen.image)}
-                  />
-                </div>
-              )}
+      {featured.map((screen, index) => (
+        <div key={screen.image.src}>
+          <Caption index={index} screen={screen} />
+          {isCapture(screen.image) ? (
+            <Stage dark={dark} glow={glow} className="mt-8 p-4 sm:p-10">
+              <Shot screen={screen} url={url} onOpen={() => onOpen(screen.image)} />
+            </Stage>
+          ) : (
+            // Store banners are already designed; show them edge to edge.
+            <div className="mt-8">
+              <Shot screen={screen} url={url} onOpen={() => onOpen(screen.image)} />
             </div>
-          );
-        }
-        const flip = tallRow++ % 2 === 1;
-        return (
+          )}
+        </div>
+      ))}
+
+      {tall.length ? (
+        <div className="relative">
+          {tall.length > 3 ? (
+            <div className="-mt-6 mb-2 hidden justify-end gap-2 md:flex">
+              {[-1, 1].map((dir) => (
+                <button
+                  key={dir}
+                  type="button"
+                  onClick={() => scroll(dir)}
+                  aria-label={dir < 0 ? "Previous screens" : "Next screens"}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-[#e7e7e9] transition hover:bg-[#f8f7f4]"
+                >
+                  {dir < 0 ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {/* Padded so card shadows and the hover lift aren't clipped by the scroller. */}
           <div
-            key={screen.image.src}
-            className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16"
+            ref={rail}
+            className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto scroll-smooth px-5 pb-10 pt-4 [scrollbar-width:none] md:-mx-10 md:scroll-px-10 md:gap-8 md:px-10 [&::-webkit-scrollbar]:hidden"
           >
-            {isCapture(screen.image) ? (
-              <Stage
-                dark={dark}
-                glow={glow}
-                className={`grid place-items-center px-6 py-12 ${flip ? "md:order-2" : ""}`}
-              >
-                <div className="w-full max-w-[280px]">
-                  <Shot
-                    screen={screen}
-                    url={url}
-                    onOpen={() => onOpen(screen.image)}
-                  />
-                </div>
-              </Stage>
-            ) : (
-              // Store shots already carry their own background; a second card around
-              // them clashes. Float them on the page with a soft glow of their own colour.
+            {tall.map((screen, index) => (
               <div
-                className={`relative grid place-items-center py-4 ${flip ? "md:order-2" : ""}`}
+                key={screen.image.src}
+                className="w-[220px] shrink-0 snap-start transition duration-300 hover:-translate-y-2 md:w-[260px]"
               >
-                <div
-                  aria-hidden
-                  className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl"
-                  style={{ background: screen.image.tone }}
-                />
-                <div className="relative w-full max-w-[300px]">
-                  <Shot
-                    screen={screen}
-                    url={url}
-                    onOpen={() => onOpen(screen.image)}
-                  />
-                </div>
+                {isCapture(screen.image) ? (
+                  <Stage dark={dark} glow={glow} className="p-4">
+                    <Shot screen={screen} url={url} onOpen={() => onOpen(screen.image)} />
+                  </Stage>
+                ) : (
+                  <Shot screen={screen} url={url} onOpen={() => onOpen(screen.image)} />
+                )}
+                {screen.title ? (
+                  <div className="mt-5 pr-2">
+                    <p className="font-display text-sm font-bold text-[#ea4c89]">
+                      {String(featured.length + index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-bold leading-snug tracking-[-0.02em]">
+                      {screen.title}
+                    </h3>
+                    {screen.body ? (
+                      <p className="mt-1 text-sm leading-6 text-[#6e6d7a]">{screen.body}</p>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
-            )}
-            <Caption index={index} screen={screen} />
+            ))}
           </div>
-        );
-      })}
+        </div>
+      ) : null}
 
       {rest.length ? (
         <div>
           <p className="font-display text-2xl font-bold tracking-[-0.03em]">
             More screens
           </p>
-          {/* Mobile: swipeable row, padded so shadows aren't clipped by the scroller.
-              md+: a grid, which needs no scroller at all. */}
           <div className="-mx-5 overflow-x-auto px-5 pb-10 pt-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0 md:pt-8">
-            <div className="flex snap-x snap-mandatory gap-4 md:grid md:grid-cols-[repeat(auto-fill,minmax(190px,1fr))] md:gap-6">
+            <div className="flex snap-x snap-mandatory gap-4 md:grid md:grid-cols-[repeat(auto-fill,minmax(380px,1fr))] md:gap-6">
               {rest.map((screen) => (
-                <div
-                  key={screen.image.src}
-                  className={`shrink-0 snap-start ${isTall(screen.image) ? "w-[200px] md:w-auto" : "w-[420px] md:col-span-2 md:w-auto"}`}
-                >
-                  <Shot
-                    screen={screen}
-                    url={url}
-                    onOpen={() => onOpen(screen.image)}
-                  />
+                <div key={screen.image.src} className="w-[420px] shrink-0 snap-start md:w-auto">
+                  <Shot screen={screen} url={url} onOpen={() => onOpen(screen.image)} />
                 </div>
               ))}
             </div>
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+const youtubeId = (url: string) =>
+  url.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?v=))([\w-]{11})/)?.[1];
+
+// Promo videos are vertical phone recordings, so each sits in a 9:16 frame.
+function Videos({ videos, title }: { videos: NonNullable<Project["videos"]>; title: string }) {
+  return (
+    <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+      {videos.map((video) => {
+        const id = youtubeId(video.src);
+        return (
+          <figure key={video.src} className="w-full max-w-[320px]">
+            <div className="aspect-[9/16] overflow-hidden rounded-3xl bg-[#0d0c22] shadow-[0_30px_60px_-30px_rgba(13,12,34,0.45)]">
+              {id ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${id}`}
+                  title={`${title} – ${video.title}`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full"
+                />
+              ) : (
+                <video
+                  src={video.src}
+                  poster={video.poster}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={`${title} – ${video.title}`}
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </div>
+            <figcaption className="mt-4 text-center text-sm font-semibold text-[#6e6d7a]">
+              {video.title}
+            </figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }
@@ -430,6 +470,7 @@ export default function Product() {
     .slice(0, 3);
   const image = project.image ?? DEFAULT_OG_IMAGE;
   const gallery = galleries[getProjectSlug(project)] ?? [];
+  const library = libraries[getProjectSlug(project)] ?? [];
   // Each product gets its own CTA backdrop, tinted with its screenshots' colour.
   const ctaIndex = projects.indexOf(project);
   const ctaAccent = gallery.length ? glowOf(gallery) : "234, 76, 137";
@@ -667,6 +708,28 @@ export default function Product() {
                   url={trackStoreUrl(project.primaryUrl, `${getProjectSlug(project)}-screens`)}
                   onOpen={(img) => setOpen(gallery.indexOf(img))}
                 />
+              </div>
+            </section>
+          ) : null}
+
+          {project.videos?.length ? (
+            <section className="mt-24 md:mt-32">
+              <h2 className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                Video demo
+              </h2>
+              <div className="mt-12 md:mt-16">
+                <Videos videos={project.videos} title={project.title} />
+              </div>
+            </section>
+          ) : null}
+
+          {library.length ? (
+            <section className="mt-24 md:mt-32">
+              <h2 className="font-display text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                Library · {library.length} titles
+              </h2>
+              <div className="mt-12 md:mt-16">
+                <StoryBook items={library} />
               </div>
             </section>
           ) : null}

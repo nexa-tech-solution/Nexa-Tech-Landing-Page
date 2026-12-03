@@ -6,52 +6,53 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 
 | App | Title | Subtitle | iOS keywords | Play short | Issues |
 |-----|-------|----------|--------------|------------|--------|
-| [Tarot Destiny](/work/tarot-destiny) | 27/30 | 20/30 | 94/100 | 67/80 | ✓ |
-| [PetPal — Pet Simulator](/work/petpal-pet-simulator) | 29/30 | 21/30 | 74/100 | 72/80 | ✓ |
-| [ScanQR](/work/scanqr) | 23/30 | 26/30 | 78/100 | 78/80 | ✓ |
-| [FieldStamp GPS Camera](/work/fieldstamp-gps-camera) | 21/30 | 16/30 | 98/100 | 71/80 | ✓ |
-| [Smart Currency Converter](/work/smart-currency-converter) | 24/30 | 18/30 | 80/100 | 63/80 | ✓ |
+| [Tarot Destiny: Daily Reading](/work/tarot-destiny) | 28/30 | 20/30 | 94/100 | 67/80 | ✓ |
+| [PetPal: Pet Simulator](/work/petpal-pet-simulator) | 21/30 | 28/30 | 80/100 | 72/80 | ✓ |
+| [ScanQR - QR Code & Barcode](/work/scanqr) | 26/30 | 26/30 | 86/100 | 78/80 | ✓ |
+| [FieldStamp: GPS Camera](/work/fieldstamp-gps-camera) | 22/30 | 16/30 | 98/100 | 71/80 | ✓ |
+| [Currency Unit Converter](/work/smart-currency-converter) | 23/30 | 18/30 | 80/100 | 63/80 | ✓ |
 | [Easy Loan Estimator](/work/easy-loan-estimator) | 29/30 | 20/30 | 73/100 | 62/80 | ✓ |
-| [Time Converter — World Clock](/work/time-converter-world-clock) | 26/30 | 19/30 | 79/100 | 66/80 | ✓ |
-| [Quick Image PDF Resizer](/work/quick-image-pdf-resizer) | 23/30 | 25/30 | 87/100 | 76/80 | ✓ |
-| [AI Lecture Recorder](/work/ai-lecture-recorder) | 27/30 | 30/30 | 94/100 | 71/80 | ✓ |
+| [Time Converter: World Clock](/work/time-converter-world-clock) | 27/30 | 19/30 | 79/100 | 66/80 | ✓ |
+| [PixPDF: Scan & Photo Resizer](/work/quick-image-pdf-resizer) | 28/30 | 25/30 | 91/100 | 76/80 | ✓ |
+| [AI Lecture & Voice Recorder](/work/ai-lecture-recorder) | 27/30 | 30/30 | 94/100 | 71/80 | ✓ |
 | [Horror Chat Stories](/work/horror-chat-stories) | 27/30 | 24/30 | 81/100 | 78/80 | ✓ |
 | [Ingredient Scanner](/work/ingredient-scanner) | 28/30 | 28/30 | 89/100 | 78/80 | ✓ |
-| [CleanMaster](/work/cleanmaster) | 26/30 | 23/30 | 96/100 | 78/80 | ✓ |
+| [Clean & Free up your space](/work/cleanmaster) | 26/30 | 23/30 | 110/100 | 78/80 | keywords 110>100; title missing main keyword "phone cleaner" |
 | [Coloring Book: Paint & Draw](/work/coloring-book-paint-and-draw) | 27/30 | 22/30 | 87/100 | 77/80 | ✓ |
-| [Dayflow](/work/dayflow) | 28/30 | 18/30 | 93/100 | 76/80 | ✓ |
+| [Dayflow: ADHD Visual Planner](/work/dayflow) | 28/30 | 18/30 | 93/100 | 76/80 | ✓ |
 | [Hablito](/work/hablito) | 30/30 | 23/30 | 94/100 | 75/80 | ✓ |
+| [Dreams: Bedtime Stories](/work/dreams-bedtime-stories) | 23/30 | 24/30 | 93/100 | 49/80 | ✓ |
 
-### Tarot Destiny
-- Title: `Tarot Destiny: Card Reading`
+### Tarot Destiny: Daily Reading
+- Title: `Tarot Destiny: Daily Reading`
 - Subtitle: `Daily tarot guidance`
 - iOS keyword field (deduped, no spaces): `ai,horoscope,astrology,zodiac,oracle,cards,love,fortune,teller,spiritual,self,discovery,yes,no`
 - Already in title/subtitle (removed): tarot, reading
 - Play short description: `Daily readings, self-discovery, and AI-guided reflection on mobile.`
 
-### PetPal — Pet Simulator
-- Title: `PetPal: Virtual Pet Simulator`
-- Subtitle: `Play with your AI pet`
-- iOS keyword field (deduped, no spaces): `chat,cute,game,tamagotchi,pocket,companion,kitten,puppy,care,raise,talking`
-- Already in title/subtitle (removed): virtual, pet, ai
+### PetPal: Pet Simulator
+- Title: `PetPal: Pet Simulator`
+- Subtitle: `Relax and chat with your pet`
+- iOS keyword field (deduped, no spaces): `virtual,ai,cute,game,tamagotchi,pocket,companion,kitten,puppy,care,raise,talking`
+- Already in title/subtitle (removed): pet, chat
 - Play short description: `A playful virtual pet with chat, personality, and everyday interactions.`
 
-### ScanQR
-- Title: `ScanQR: QR Code Scanner`
+### ScanQR - QR Code & Barcode
+- Title: `ScanQR - QR Code & Barcode`
 - Subtitle: `Barcode reader & generator`
-- iOS keyword field (deduped, no spaces): `wifi,scam,link,check,price,isbn,product,lookup,payment,sepa,upc,ean,app,coupon`
-- Already in title/subtitle (removed): qr, scanner, barcode, reader, generator
+- iOS keyword field (deduped, no spaces): `scanner,wifi,scam,link,check,price,isbn,product,lookup,payment,sepa,upc,ean,app,coupon`
+- Already in title/subtitle (removed): qr, barcode, reader, generator
 - Play short description: `Scan any QR or barcode, check links before you tap, and create Wi-Fi QR codes.`
 
-### FieldStamp GPS Camera
-- Title: `FieldStamp GPS Camera`
+### FieldStamp: GPS Camera
+- Title: `FieldStamp: GPS Camera`
 - Subtitle: `GPS photo stamps`
 - iOS keyword field (deduped, no spaces): `stamp,timestamp,geotag,coordinates,survey,inspection,construction,site,report,watermark,pdf,export`
 - Already in title/subtitle (removed): gps, camera, photo
 - Play short description: `Photos with GPS stamps, project notes, and exportable location details.`
 
-### Smart Currency Converter
-- Title: `Smart Currency Converter`
+### Currency Unit Converter
+- Title: `Currency Unit Converter`
 - Subtitle: `Fast FX conversion`
 - iOS keyword field (deduped, no spaces): `exchange,rates,offline,forex,money,travel,usd,eur,yen,pound,rate,calculator,cash`
 - Already in title/subtitle (removed): currency, converter
@@ -64,25 +65,25 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - Already in title/subtitle (removed): loan, calculator, emi, repayment
 - Play short description: `Estimate repayments and export clear loan calculation reports.`
 
-### Time Converter — World Clock
-- Title: `Time Converter: Time Zones`
+### Time Converter: World Clock
+- Title: `Time Converter: World Clock`
 - Subtitle: `World clock planner`
 - iOS keyword field (deduped, no spaces): `zone,meeting,utc,gmt,est,pst,travel,city,scheduler,remote,work,daylight,jet,lag`
 - Already in title/subtitle (removed): time, converter, world, clock, planner
 - Play short description: `Plan meetings and travel across global time zones from your phone.`
 
-### Quick Image PDF Resizer
-- Title: `Quick Image PDF Resizer`
+### PixPDF: Scan & Photo Resizer
+- Title: `PixPDF: Scan & Photo Resizer`
 - Subtitle: `Resize, compress, convert`
-- iOS keyword field (deduped, no spaces): `compressor,photo,jpg,to,png,heic,kb,size,reduce,crop,merge,converter,signature,passport`
-- Already in title/subtitle (removed): image, resizer, pdf
+- iOS keyword field (deduped, no spaces): `image,pdf,compressor,jpg,to,png,heic,kb,size,reduce,crop,merge,converter,signature,passport`
+- Already in title/subtitle (removed): resizer, photo
 - Play short description: `Resize images, compress files, convert formats, and handle common PDF tasks.`
 
-### AI Lecture Recorder
-- Title: `AI Lecture Recorder & Notes`
+### AI Lecture & Voice Recorder
+- Title: `AI Lecture & Voice Recorder`
 - Subtitle: `Record smarter. Review faster.`
-- iOS keyword field (deduped, no spaces): `audio,transcription,transcribe,voice,memo,class,student,study,bookmarks,speech,to,text,meeting`
-- Already in title/subtitle (removed): lecture, recorder, notes
+- iOS keyword field (deduped, no spaces): `audio,notes,transcription,transcribe,memo,class,student,study,bookmarks,speech,to,text,meeting`
+- Already in title/subtitle (removed): lecture, recorder, voice
 - Play short description: `Record lectures, bookmark key moments, and get optional AI transcripts.`
 
 ### Horror Chat Stories
@@ -99,11 +100,10 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - Already in title/subtitle (removed): ingredient, scanner, beauty
 - Play short description: `Scan beauty products and understand every ingredient and its safety instantly.`
 
-### CleanMaster
-- Title: `CleanMaster: Phone Cleaner`
+### Clean & Free up your space
+- Title: `Clean & Free up your space`
 - Subtitle: `Free up space & storage`
-- iOS keyword field (deduped, no spaces): `duplicate,photos,file,manager,private,vault,cleanup,similar,junk,compress,video,contacts,booster`
-- Already in title/subtitle (removed): phone, cleaner
+- iOS keyword field (deduped, no spaces): `phone,cleaner,duplicate,photos,file,manager,private,vault,cleanup,similar,junk,compress,video,contacts,booster`
 - Play short description: `Clean duplicate photos and big videos, manage files, and lock a private vault.`
 
 ### Coloring Book: Paint & Draw
@@ -113,7 +113,7 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - Already in title/subtitle (removed): coloring, book, kids
 - Play short description: `Cute coloring for kids with drawing tools, stickers, and easy save and share.`
 
-### Dayflow
+### Dayflow: ADHD Visual Planner
 - Title: `Dayflow: ADHD Visual Planner`
 - Subtitle: `See your whole day`
 - iOS keyword field (deduped, no spaces): `timer,daily,routine,brain,dump,focus,time,blindness,schedule,to,do,list,habit,autism,reminder`
@@ -126,3 +126,10 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - iOS keyword field (deduped, no spaces): `learn,speaking,practice,conversation,travel,phrases,language,learning,vocabulary,pronunciation`
 - Already in title/subtitle (removed): spanish, mexican
 - Play short description: `Speak real Mexican Spanish with real-life conversations practiced out loud.`
+
+### Dreams: Bedtime Stories
+- Title: `Dreams: Bedtime Stories`
+- Subtitle: `Bedtime stories for kids`
+- iOS keyword field (deduped, no spaces): `audio,fairy,tales,read,aloud,sleep,toddler,picture,book,storytime,vietnamese,narration,family`
+- Already in title/subtitle (removed): kids, stories
+- Play short description: `Bedtime stories for kids with audio and pictures.`
