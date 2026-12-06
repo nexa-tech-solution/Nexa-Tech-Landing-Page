@@ -2214,9 +2214,9 @@ export const projects: Project[] = [
     image: "/graphic/war-territory.webp",
     addedAt: "2026-11-27",
     icon: "/graphic/icons/war-territory.webp",
-    primaryUrl: "",
+    primaryUrl:
+      "https://play.google.com/store/apps/details?id=com.nexa.warterritory",
     primaryLabel: "Google Play",
-    comingSoon: "Coming soon",
     extraLinks: [{ label: "Privacy Policy", url: "/war-territory-privacy-policy.html" }],
     marketing: {
       aso: {
