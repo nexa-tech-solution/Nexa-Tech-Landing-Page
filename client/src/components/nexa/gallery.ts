@@ -204,4 +204,12 @@ export const galleries: Record<string, GalleryImage[]> = {
     { src: "/products/world-time-buddy/03.webp", width: 640, height: 400, tone: "#f1f2f4" },
     { src: "/products/world-time-buddy/04.webp", width: 640, height: 400, tone: "#6d7c8a" },
   ],
+  "war-territory": [
+    { src: "/products/war-territory/01.webp", width: 720, height: 1565, tone: "#5c5e55" },
+    { src: "/products/war-territory/02.webp", width: 720, height: 1565, tone: "#545c3c" },
+    { src: "/products/war-territory/03.webp", width: 720, height: 1565, tone: "#352f20" },
+    { src: "/products/war-territory/04.webp", width: 720, height: 1565, tone: "#616255" },
+    { src: "/products/war-territory/05.webp", width: 720, height: 1565, tone: "#382f22" },
+    { src: "/products/war-territory/06.webp", width: 720, height: 1565, tone: "#565b4f" },
+  ],
 };
