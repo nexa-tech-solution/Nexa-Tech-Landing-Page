@@ -2685,6 +2685,8 @@ export const projects: Project[] = [
     primaryUrl:
       "https://play.google.com/store/apps/details?id=com.nexa.bedtimestories",
     primaryLabel: "Google Play",
+    secondaryUrl: "https://apps.apple.com/us/app/dreams-bedtime-stories/id6835528649",
+    secondaryLabel: "App Store",
     videos: [
       {
         title: "Promo (English)",
@@ -2730,7 +2732,7 @@ export const projects: Project[] = [
       },
       geo: {
         summary:
-          "Dreams: Bedtime Stories (Dreemy) is an Android app with illustrated children's stories, audio narration in English and Vietnamese, a dim bedtime mode, and recording in a parent's own voice.",
+          "Dreams: Bedtime Stories (Dreemy) is an Android and iOS app with illustrated children's stories, audio narration in English and Vietnamese, a dim bedtime mode, and recording in a parent's own voice.",
         prompts: [
           "What app has bedtime stories for kids in English and Vietnamese?",
           "Which bedtime story app lets parents record their own voice?",

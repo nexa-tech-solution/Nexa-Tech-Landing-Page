@@ -36,6 +36,7 @@ import {
   Share2,
   X,
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { useRoute } from "wouter";
 import { trackStoreUrl } from "@/lib/store-links";
 
@@ -516,6 +517,13 @@ export default function Product() {
     ...captions[i],
   }));
 
+  const storeLinks = project.comingSoon
+    ? []
+    : [
+        { label: project.primaryLabel, url: project.primaryUrl },
+        { label: project.secondaryLabel, url: project.secondaryUrl },
+      ].filter((link) => /apps\.apple\.com|play\.google\.com/.test(link.url ?? ""));
+
   const share = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -627,6 +635,26 @@ export default function Product() {
                 />
               </button>
             </div>
+            {/* Desktop only: nobody can scan a code shown on their own phone. */}
+            {storeLinks.length ? (
+              <ul className="mt-8 hidden flex-wrap gap-4 md:flex">
+                {storeLinks.map(({ label, url }) => (
+                  <li
+                    key={url}
+                    className="rounded-2xl border border-[#e7e7e9] p-3 text-center"
+                  >
+                    <QRCodeSVG
+                      value={trackStoreUrl(url!, `${getProjectSlug(project)}-qr`)}
+                      size={160}
+                      marginSize={4}
+                      role="img"
+                      title={`QR code: ${project.title} on ${label}`}
+                    />
+                    <p className="mt-1 text-sm font-semibold">Scan for {label}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </header>
 
           <figure className="mt-12 overflow-hidden rounded-3xl bg-[#f3f3f4] md:mt-16">
