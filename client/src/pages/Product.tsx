@@ -10,6 +10,7 @@ import {
 import { CtaBackdrop } from "@/components/nexa/cta-backgrounds";
 import { galleries, type GalleryImage } from "@/components/nexa/gallery";
 import { libraries } from "@/components/nexa/libraries";
+import { StoreQr } from "@/components/nexa/store-qr";
 import { StoryBook } from "@/components/nexa/story-book";
 import {
   ProjectAvatar,
@@ -36,7 +37,6 @@ import {
   Share2,
   X,
 } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
 import { useRoute } from "wouter";
 import { trackStoreUrl } from "@/lib/store-links";
 
@@ -569,92 +569,85 @@ export default function Product() {
                 </span>
               ) : null}
             </h1>
-            <p className="mt-6 max-w-2xl text-xl leading-8 text-[#3d3d4e] md:text-2xl md:leading-9">
-              {aso?.subtitle ? `${aso.subtitle}. ` : ""}
-              {lead}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {project.comingSoon ? (
-                <ComingSoonBadge text={project.comingSoon} />
-              ) : (
-                <>
-                  <a
-                    href={trackStoreUrl(project.primaryUrl, `${getProjectSlug(project)}-hero`)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ea4c89] px-6 text-sm font-semibold text-white transition hover:bg-[#f082ac]"
+            <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
+              <div>
+                <p className="mt-6 max-w-2xl text-xl leading-8 text-[#3d3d4e] md:text-2xl md:leading-9">
+                  {aso?.subtitle ? `${aso.subtitle}. ` : ""}
+                  {lead}
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  {project.comingSoon ? (
+                    <ComingSoonBadge text={project.comingSoon} />
+                  ) : (
+                    <>
+                      <a
+                        href={trackStoreUrl(project.primaryUrl, `${getProjectSlug(project)}-hero`)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ea4c89] px-6 text-sm font-semibold text-white transition hover:bg-[#f082ac]"
+                      >
+                        {project.primaryLabel}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      {project.secondaryUrl ? (
+                        <a
+                          href={trackStoreUrl(project.secondaryUrl, `${getProjectSlug(project)}-hero`)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e7e7e9] px-6 text-sm font-semibold transition hover:border-[#dbdbde]"
+                        >
+                          {project.secondaryLabel}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ) : null}
+                      {project.extraLinks?.map((link) => (
+                        <a
+                          key={link.url}
+                          href={trackStoreUrl(link.url, `${getProjectSlug(project)}-hero`)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e7e7e9] px-6 text-sm font-semibold transition hover:border-[#dbdbde]"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ))}
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setLiked((value) => !value)}
+                    aria-pressed={liked}
+                    aria-label={liked ? "Unlike" : "Like"}
+                    className="grid h-12 w-12 place-items-center rounded-full border border-[#e7e7e9] transition hover:bg-[#f8f7f4]"
                   >
-                    {project.primaryLabel}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  {project.secondaryUrl ? (
-                    <a
-                      href={trackStoreUrl(project.secondaryUrl, `${getProjectSlug(project)}-hero`)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e7e7e9] px-6 text-sm font-semibold transition hover:border-[#dbdbde]"
-                    >
-                      {project.secondaryLabel}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  ) : null}
-                  {project.extraLinks?.map((link) => (
-                    <a
-                      key={link.url}
-                      href={trackStoreUrl(link.url, `${getProjectSlug(project)}-hero`)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e7e7e9] px-6 text-sm font-semibold transition hover:border-[#dbdbde]"
-                    >
-                      {link.label}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  ))}
-                </>
-              )}
-              <button
-                type="button"
-                onClick={() => setLiked((value) => !value)}
-                aria-pressed={liked}
-                aria-label={liked ? "Unlike" : "Like"}
-                className="grid h-12 w-12 place-items-center rounded-full border border-[#e7e7e9] transition hover:bg-[#f8f7f4]"
-              >
-                <Heart
-                  className={`h-[18px] w-[18px] ${liked ? "fill-[#ea4c89] text-[#ea4c89]" : ""}`}
-                />
-              </button>
-              <button
-                type="button"
-                onClick={() => setSaved((value) => !value)}
-                aria-pressed={saved}
-                aria-label={saved ? "Unsave" : "Save"}
-                className="grid h-12 w-12 place-items-center rounded-full border border-[#e7e7e9] transition hover:bg-[#f8f7f4]"
-              >
-                <Bookmark
-                  className={`h-[18px] w-[18px] ${saved ? "fill-[#0d0c22]" : ""}`}
-                />
-              </button>
-            </div>
-            {/* Desktop only: nobody can scan a code shown on their own phone. */}
-            {storeLinks.length ? (
-              <ul className="mt-8 hidden flex-wrap gap-4 md:flex">
-                {storeLinks.map(({ label, url }) => (
-                  <li
-                    key={url}
-                    className="rounded-2xl border border-[#e7e7e9] p-3 text-center"
-                  >
-                    <QRCodeSVG
-                      value={trackStoreUrl(url!, `${getProjectSlug(project)}-qr`)}
-                      size={160}
-                      marginSize={4}
-                      role="img"
-                      title={`QR code: ${project.title} on ${label}`}
+                    <Heart
+                      className={`h-[18px] w-[18px] ${liked ? "fill-[#ea4c89] text-[#ea4c89]" : ""}`}
                     />
-                    <p className="mt-1 text-sm font-semibold">Scan for {label}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSaved((value) => !value)}
+                    aria-pressed={saved}
+                    aria-label={saved ? "Unsave" : "Save"}
+                    className="grid h-12 w-12 place-items-center rounded-full border border-[#e7e7e9] transition hover:bg-[#f8f7f4]"
+                  >
+                    <Bookmark
+                      className={`h-[18px] w-[18px] ${saved ? "fill-[#0d0c22]" : ""}`}
+                    />
+                  </button>
+                </div>
+              </div>
+              {storeLinks.length ? (
+                <StoreQr
+                  links={storeLinks.map(({ label, url }) => ({
+                    // Short tag instead of trackStoreUrl: long links make a small code unscannable.
+                    url: url!.includes("play.google.com") ? `${url}&referrer=utm_source%3Dqr` : url!,
+                    title: `QR code: ${project.title} on ${label}`,
+                  }))}
+                />
+              ) : null}
+            </div>
           </header>
 
           <figure className="mt-12 overflow-hidden rounded-3xl bg-[#f3f3f4] md:mt-16">
