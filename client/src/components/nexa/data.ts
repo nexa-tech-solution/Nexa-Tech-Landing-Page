@@ -2809,6 +2809,142 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    title: "Lumi Doll: Dress up Studio",
+    slug: "lumi-doll-dress-up-studio",
+    description:
+      "A cozy dress up game: style your own doll with 110+ fashion pieces, 20 hairstyles, hair color and makeup, then snap the look in a photo studio.",
+    category: "Mobile",
+    tech: ["Flutter", "Firebase", "Dress Up Game"],
+    image: "/graphic/lumi-doll-dress-up-studio.webp",
+    addedAt: "2026-12-23",
+    icon: "/graphic/icons/lumi-doll-dress-up-studio.webp",
+    primaryUrl:
+      "https://play.google.com/store/apps/details?id=com.nexa.dressupstudio",
+    primaryLabel: "Google Play",
+    secondaryUrl: "https://apps.apple.com/us/app/lumi-doll-dress-up-studio/id6843682996",
+    secondaryLabel: "App Store",
+    videos: [
+      {
+        title: "Lumi Doll promo",
+        src: "/videos/lumi-doll-dress-up-studio.mp4",
+        poster: "/videos/lumi-doll-dress-up-studio.webp",
+      },
+    ],
+    marketing: {
+      aso: {
+        title: "Lumi Doll: Dress up Studio",
+        subtitle: "Makeup, Fashion & Hair Salon",
+        keywords: [
+          "dress up games",
+          "makeover",
+          "outfit",
+          "stylist",
+          "anime",
+          "avatar",
+          "cute",
+          "wardrobe",
+          "closet",
+          "hairstyle",
+          "princess",
+          "photo",
+          "offline",
+        ],
+        description:
+          "Style your own doll with outfits, hairstyles and makeup, then snap a photo.",
+      },
+      seo: {
+        title: "Lumi Doll: Dress up Studio | Doll Dress Up & Makeup Game",
+        description:
+          "Lumi Doll is a cozy doll dress up game for iPhone and Android with 110+ fashion pieces, 20 hairstyles, hair color, makeup and a photo studio. Plays offline.",
+        keywords: [
+          "doll dress up game",
+          "dress up and makeup game",
+          "fashion doll app",
+          "makeover game",
+          "offline dress up game",
+        ],
+      },
+      geo: {
+        summary:
+          "Lumi Doll: Dress up Studio is a free doll dress up game for iPhone and Android with 110+ fashion pieces, 20 hairstyles, hair color and ombré tips, makeup, and a photo studio with scenes and stickers. It works offline.",
+        prompts: [
+          "What is a relaxing doll dress up game with no timers?",
+          "Which dress up game works offline and lets you change hair and makeup?",
+        ],
+      },
+      faq: [
+        {
+          question: "What is Lumi Doll: Dress up Studio?",
+          answer:
+            "It is a dress up game where you style your own doll from head to toe: mix outfits, try new hairstyles, play with makeup, then take a photo of the finished look.",
+        },
+        {
+          question: "What can I change on the doll?",
+          answer:
+            "Tops, bottoms, dresses, outerwear, socks and shoes, plus hats, hair bows, glasses, earrings, necklaces and bags. You can also change the hairstyle, hair color and ombré tips, skin tone, eye color, mood, lip tint and blush.",
+        },
+        {
+          question: "Is Lumi Doll free?",
+          answer:
+            "Yes, it is free to download on the App Store and Google Play, with optional in-app purchases.",
+        },
+        {
+          question: "How does the photo studio work?",
+          answer:
+            "Pick a scene such as a studio, a cafe, a cherry blossom park, the city, the beach or a garden, add stickers, choose a layout, zoom in and save the photo to your own collection.",
+        },
+        {
+          question: "What is a relaxing doll dress up game with no timers?",
+          answer:
+            "Lumi Doll: Dress up Studio has no timers and no pressure. You style the doll at your own pace, undo and redo anything, and tap shuffle for a random outfit when you are out of ideas.",
+        },
+        {
+          question: "Which dress up game works offline and lets you change hair and makeup?",
+          answer:
+            "Lumi Doll works without internet and includes 20 hairstyles, a palette of hair colors with ombré tips, lip tint, blush, skin tones and eye colors alongside the outfits.",
+        },
+      ],
+      store: {
+        platform: "App Store",
+        listingName: "Lumi Doll: Dress up Studio",
+        summary: "Makeup, Fashion & Hair Salon",
+        highlights: [
+          "110+ fashion pieces to mix and match",
+          "20 hairstyles with hair color and ombré tips",
+          "Skirts, shorts, jeans, jackets and accessories",
+          "Lip tint, blush, skin tones, eye colors and moods",
+          "One-tap shuffle for an instant new look",
+          "Photo studio with scenes, stickers and layouts",
+        ],
+        facts: [
+          { label: "Price", value: "Free, in-app purchases" },
+          { label: "Devices", value: "iPhone & Android" },
+          { label: "Age rating", value: "4+ / Everyone" },
+          { label: "Offline", value: "Yes" },
+        ],
+      },
+      narrative: {
+        idea:
+          "The idea is a digital version of a paper doll: a soft, pretty wardrobe where every piece fits together and there is no way to lose.",
+        need:
+          "Many dress up games rush players with timers and contests. Some people just want to try outfits, change the hair, and keep a nice picture of the result.",
+        targetUsers: [
+          "Fans of dress up, doll and makeover games",
+          "People who like anime-style fashion",
+          "Players looking for a calm game to unwind with",
+        ],
+        useCases: [
+          "Matching a cardigan, skirt, bag and shoes into one look",
+          "Trying a new hairstyle and hair color",
+          "Tucking a top in or leaving it loose to change the look",
+          "Picking a lip tint, blush and mood",
+          "Tapping shuffle for outfit ideas",
+          "Taking a photo in a cafe or cherry blossom park scene",
+        ],
+      },
+    },
+  },
 ];
 
 export const team = [

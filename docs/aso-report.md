@@ -19,9 +19,12 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 | [Ingredient Scanner](/work/ingredient-scanner) | 28/30 | 28/30 | 89/100 | 78/80 | ✓ |
 | [Clean & Free up your space](/work/cleanmaster) | 26/30 | 23/30 | 110/100 | 78/80 | keywords 110>100; title missing main keyword "phone cleaner" |
 | [Coloring Book: Paint & Draw](/work/coloring-book-paint-and-draw) | 27/30 | 22/30 | 87/100 | 77/80 | ✓ |
+| [War Territory](/work/war-territory) | 28/30 | 29/30 | 40/100 | 124/80 | short desc 124>80; title missing main keyword "strategy"; keyword field uses 40/100 chars |
+| [Coc: Classic Board Games](/work/coc-classic-board-games) | 30/30 | 27/30 | 38/100 | 116/80 | short desc 116>80; title missing main keyword "board games"; keyword field uses 38/100 chars |
 | [Dayflow: ADHD Visual Planner](/work/dayflow) | 28/30 | 18/30 | 93/100 | 76/80 | ✓ |
 | [Hablito](/work/hablito) | 30/30 | 23/30 | 94/100 | 75/80 | ✓ |
 | [Dreams: Bedtime Stories](/work/dreams-bedtime-stories) | 23/30 | 24/30 | 93/100 | 49/80 | ✓ |
+| [Lumi Doll: Dress up Studio](/work/lumi-doll-dress-up-studio) | 26/30 | 28/30 | 96/100 | 75/80 | ✓ |
 
 ### Tarot Destiny: Daily Reading
 - Title: `Tarot Destiny: Daily Reading`
@@ -113,6 +116,20 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - Already in title/subtitle (removed): coloring, book, kids
 - Play short description: `Cute coloring for kids with drawing tools, stickers, and easy save and share.`
 
+### War Territory
+- Title: `War Territory: Conquer World`
+- Subtitle: `Grand strategy empire builder`
+- iOS keyword field (deduped, no spaces): `game,conquest,map,generals,offline,games`
+- Already in title/subtitle (removed): strategy, war, empire, territory, grand, world
+- Play short description: `Conquer the world map: build your empire, trade, research tech, recruit generals and fight real-time battles. Fully offline.`
+
+### Coc: Classic Board Games
+- Title: `Coc: Chess, Xiangqi & Checkers`
+- Subtitle: `Offline classic board games`
+- iOS keyword field (deduped, no spaces): `chinese,ludo,go,gomoku,reversi,mancala`
+- Already in title/subtitle (removed): board, games, chess, xiangqi, checkers, offline
+- Play short description: `20 classic and folk board games against smart AI, with puzzles, tutorials and beautiful board themes. Fully offline.`
+
 ### Dayflow: ADHD Visual Planner
 - Title: `Dayflow: ADHD Visual Planner`
 - Subtitle: `See your whole day`
@@ -133,3 +150,10 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - iOS keyword field (deduped, no spaces): `audio,fairy,tales,read,aloud,sleep,toddler,picture,book,storytime,vietnamese,narration,family`
 - Already in title/subtitle (removed): kids, stories
 - Play short description: `Bedtime stories for kids with audio and pictures.`
+
+### Lumi Doll: Dress up Studio
+- Title: `Lumi Doll: Dress up Studio`
+- Subtitle: `Makeup, Fashion & Hair Salon`
+- iOS keyword field (deduped, no spaces): `games,makeover,outfit,stylist,anime,avatar,cute,wardrobe,closet,hairstyle,princess,photo,offline`
+- Already in title/subtitle (removed): dress, up
+- Play short description: `Style your own doll with outfits, hairstyles and makeup, then snap a photo.`

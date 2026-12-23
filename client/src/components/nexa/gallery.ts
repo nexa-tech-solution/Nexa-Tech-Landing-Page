@@ -71,6 +71,14 @@ export const galleries: Record<string, GalleryImage[]> = {
     { src: "/products/dreams-bedtime-stories/05.webp", width: 720, height: 1280, tone: "#a79bb1" },
     { src: "/products/dreams-bedtime-stories/06.webp", width: 720, height: 1280, tone: "#a69eb7" },
   ],
+  "lumi-doll-dress-up-studio": [
+    { src: "/products/lumi-doll-dress-up-studio/01.webp", width: 720, height: 1565, tone: "#d99cac" },
+    { src: "/products/lumi-doll-dress-up-studio/02.webp", width: 720, height: 1565, tone: "#d89caa" },
+    { src: "/products/lumi-doll-dress-up-studio/03.webp", width: 720, height: 1565, tone: "#d79cac" },
+    { src: "/products/lumi-doll-dress-up-studio/04.webp", width: 720, height: 1565, tone: "#daa0b2" },
+    { src: "/products/lumi-doll-dress-up-studio/05.webp", width: 720, height: 1565, tone: "#db92a1" },
+    { src: "/products/lumi-doll-dress-up-studio/06.webp", width: 720, height: 1565, tone: "#daa6b4" },
+  ],
   "scanqr": [
     { src: "/products/scanqr/01.webp", width: 720, height: 1564, tone: "#939099" },
     { src: "/products/scanqr/02.webp", width: 720, height: 1564, tone: "#dbd9da" },
