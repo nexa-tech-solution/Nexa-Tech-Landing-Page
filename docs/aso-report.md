@@ -14,7 +14,7 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 | [Easy Loan Estimator](/work/easy-loan-estimator) | 29/30 | 20/30 | 73/100 | 62/80 | ✓ |
 | [Time Converter: World Clock](/work/time-converter-world-clock) | 27/30 | 19/30 | 79/100 | 66/80 | ✓ |
 | [PixPDF: Scan & Photo Resizer](/work/quick-image-pdf-resizer) | 28/30 | 25/30 | 91/100 | 76/80 | ✓ |
-| [AI Lecture & Voice Recorder](/work/ai-lecture-recorder) | 27/30 | 30/30 | 94/100 | 71/80 | ✓ |
+| [Live Lecture AI: Recorder](/work/ai-lecture-recorder) | 25/30 | 29/30 | 95/100 | 79/80 | ✓ |
 | [Horror Chat Stories](/work/horror-chat-stories) | 27/30 | 24/30 | 81/100 | 78/80 | ✓ |
 | [Ingredient Scanner](/work/ingredient-scanner) | 28/30 | 28/30 | 89/100 | 78/80 | ✓ |
 | [Clean & Free up your space](/work/cleanmaster) | 26/30 | 23/30 | 110/100 | 78/80 | keywords 110>100; title missing main keyword "phone cleaner" |
@@ -82,12 +82,12 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - Already in title/subtitle (removed): resizer, photo
 - Play short description: `Resize images, compress files, convert formats, and handle common PDF tasks.`
 
-### AI Lecture & Voice Recorder
-- Title: `AI Lecture & Voice Recorder`
-- Subtitle: `Record smarter. Review faster.`
-- iOS keyword field (deduped, no spaces): `audio,notes,transcription,transcribe,memo,class,student,study,bookmarks,speech,to,text,meeting`
-- Already in title/subtitle (removed): lecture, recorder, voice
-- Play short description: `Record lectures, bookmark key moments, and get optional AI transcripts.`
+### Live Lecture AI: Recorder
+- Title: `Live Lecture AI: Recorder`
+- Subtitle: `Notes, Transcribe & Translate`
+- iOS keyword field (deduped, no spaces): `voice,translator,transcription,speech,text,audio,memo,taker,meeting,class,student,study,summary`
+- Already in title/subtitle (removed): lecture, recorder
+- Play short description: `Record lectures with live transcription, live translation and AI lecture notes.`
 
 ### Horror Chat Stories
 - Title: `Horror Chat Stories & Texts`

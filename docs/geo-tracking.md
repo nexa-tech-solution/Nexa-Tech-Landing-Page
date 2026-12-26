@@ -36,8 +36,8 @@ Questions come from `marketing.geo.prompts` in `client/src/components/nexa/data.
 | Time Converter — World Clock | How can I plan meetings across multiple cities? | | | | |
 | Quick Image PDF Resizer | Which app resizes images and PDFs quickly? | | | | |
 | Quick Image PDF Resizer | How do I compress files and convert formats on mobile? | | | | |
-| AI Lecture Recorder | What app helps record lectures with AI transcription? | | | | |
-| AI Lecture Recorder | How can I bookmark important moments in a lecture recording? | | | | |
+| Live Lecture AI | What app helps record lectures with AI transcription? | | | | |
+| Live Lecture AI | How can I bookmark important moments in a lecture recording? | | | | |
 | Horror Chat Stories | What app lets me read horror stories in chat format? | | | | |
 | Horror Chat Stories | Which mobile app turns scary stories into text conversations? | | | | |
 | Ingredient Scanner | What app scans beauty product ingredients? | | | | |

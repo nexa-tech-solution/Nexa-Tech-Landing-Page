@@ -1505,12 +1505,12 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "AI Lecture & Voice Recorder",
+    title: "Live Lecture AI: Recorder",
     slug: "ai-lecture-recorder",
     description:
-      "Record lectures and meetings, bookmark key moments live, and jump straight back to them later.",
+      "Record lectures and meetings with live text and translation, then ask AI about them.",
     category: "Mobile",
-    tech: ["React Native", "Groq", "AI Transcription"],
+    tech: ["React Native", "On-device AI", "Groq"],
     image: "/graphic/ai-lecture-recorder.webp",
     addedAt: "2026-10-05",
     icon: "/graphic/ai-lecture-recorder-icon.webp",
@@ -1525,86 +1525,100 @@ export const projects: Project[] = [
     ],
     marketing: {
       aso: {
-        title: "AI Lecture & Voice Recorder",
-        subtitle: "Record smarter. Review faster.",
+        title: "Live Lecture AI: Recorder",
+        subtitle: "Notes, Transcribe & Translate",
         keywords: [
           "lecture recorder",
-          "audio notes",
+          "voice",
+          "translator",
           "transcription",
-          "transcribe",
-          "voice memo",
+          "speech",
+          "text",
+          "audio",
+          "memo",
+          "taker",
+          "meeting",
           "class",
           "student",
           "study",
-          "bookmarks",
-          "speech to text",
-          "meeting",
+          "summary",
         ],
         description:
-          "Record lectures, bookmark key moments, and get optional AI transcripts.",
+          "Record lectures with live transcription, live translation and AI lecture notes.",
       },
       seo: {
-        title: "AI Lecture & Voice Recorder | Record and Bookmark Lectures",
+        title: "Live Lecture AI: Recorder | AI Lecture Recorder with Live Translation",
         description:
-          "AI Lecture & Voice Recorder is a mobile app for lecture recording, smart bookmarks, playback control, and optional AI transcription.",
+          "Live Lecture AI is an AI lecture recorder with live transcription and translation, AI chat about your recordings, bookmarks and transcript export.",
         keywords: [
           "lecture recorder",
+          "AI lecture notes",
+          "live translation",
           "AI transcription",
-          "audio notes",
-          "student recorder",
-          "lecture playback",
+          "lecture translator",
         ],
       },
       geo: {
         summary:
-          "AI Lecture & Voice Recorder is a mobile lecture recorder with smart bookmarks, playback controls, and optional AI transcription for faster review.",
+          "Live Lecture AI is a mobile lecture recorder that shows what is said and its translation while it records, then answers questions about the recording.",
         prompts: [
           "What app helps record lectures with AI transcription?",
+          "What app translates a lecture live while recording it?",
           "How can I bookmark important moments in a lecture recording?",
         ],
       },
       faq: [
         {
-          question: "What does AI Lecture & Voice Recorder do?",
+          question: "What does Live Lecture AI do?",
           answer:
-            "It records lectures, lets users bookmark key moments, and supports optional AI transcription for faster review.",
+            "It records lectures and meetings, shows live text and a translation while you record, and lets you ask AI about the recording afterwards. You can bookmark key moments and export the transcript as PDF, Word, TXT or SRT subtitles.",
         },
         {
           question: "Who is it designed for?",
           answer:
-            "It is useful for students and anyone who wants a cleaner way to review long recordings.",
+            "Students, including those who follow classes in another language, and anyone who records long meetings or interviews and wants to review them faster.",
         },
         {
           question: "What app helps record lectures with AI transcription?",
           answer:
-            "AI Lecture & Voice Recorder records lectures on your phone, lets you bookmark key moments, and offers optional AI transcription for faster review.",
+            "Live Lecture AI records lectures on your phone and turns them into text, either on the device or with an online service you choose.",
+        },
+        {
+          question: "What app translates a lecture live while recording it?",
+          answer:
+            "Live Lecture AI does. Live Translate shows each sentence and its translation while you record, and keeps both with the recording. The languages depend on your device.",
+        },
+        {
+          question: "How much does Live Lecture AI cost?",
+          answer:
+            "Recording, playback and sharing do not use points. AI features do: earn points in the app, or buy a pack once, and they never expire. Pro is an optional monthly subscription with unlimited AI and no ads.",
         },
         {
           question: "How can I bookmark important moments in a lecture recording?",
           answer:
-            "In AI Lecture & Voice Recorder, tap the bookmark button while recording when something important comes up. Later, jump straight to each bookmark during playback instead of scrubbing through the whole lecture.",
+            "In Live Lecture AI, tap the bookmark button while recording when something important comes up. Later, jump straight to each bookmark during playback instead of scrubbing through the whole lecture.",
         },
       ],
       store: {
         platform: "Google Play",
-        listingName: "AI Lecture & Voice Recorder",
+        listingName: "Live Lecture AI: Recorder",
         summary:
-          "A lecture recorder for students and note-takers with bookmarks, playback controls, and optional AI transcription.",
+          "Follow a class in another language as it is spoken, ask AI what you missed, and jump back to the moments you marked.",
         highlights: [
+          "Live text and translation while you record",
+          "AI chat about any lecture",
           "Smart bookmarks for key moments",
-          "Playback controls for quick review",
-          "Optional AI transcription with Groq",
         ],
         facts: [
           { label: "Category", value: "Education / Productivity" },
-          { label: "Focus", value: "Lecture capture" },
+          { label: "Focus", value: "Live lecture translation" },
         ],
       },
       narrative: {
         idea:
-          "The idea is to turn long lecture recordings into something easier to navigate, review, and search later.",
+          "The idea is to make a lecture readable while it is still being given, and easy to search, question and review once it is over.",
         need:
-          "Students often need a better way to capture lectures than a plain voice memo, especially when they want bookmarks and transcription in one place.",
+          "A plain voice memo does not help when the class is in another language, or when an hour of audio hides the five minutes that matter.",
         targetUsers: [
           "Students",
           "Lecture note-takers",
@@ -1612,9 +1626,9 @@ export const projects: Project[] = [
           "Anyone who wants faster study review",
         ],
         useCases: [
-          "Recording lectures with bookmark markers",
-          "Reviewing playback with controls",
-          "Turning recordings into text for study notes",
+          "Following a class in another language",
+          "Asking what will be on the exam",
+          "Marking key moments and jumping back to them",
         ],
       },
     },
@@ -3090,7 +3104,7 @@ export const roadmap: RoadmapPhase[] = [
       "Apps built for specific jobs, from site reports to study sessions, with AI only where it clearly helps.",
     projects: [
       "FieldStamp: GPS Camera",
-      "AI Lecture & Voice Recorder",
+      "Live Lecture AI: Recorder",
       "Ingredient Scanner",
       "Horror Chat Stories",
       "Coloring Book: Paint & Draw",
