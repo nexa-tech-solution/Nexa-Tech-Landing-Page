@@ -1,8 +1,11 @@
-import { ScanLine } from "lucide-react";
+import { Globe, ScanLine } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 
 // Brand glyphs from simple-icons; lucide has no store logos.
 function StoreIcon({ url }: { url: string }) {
+  if (!/apps\.apple\.com|play\.google\.com/.test(url)) {
+    return <Globe aria-hidden="true" className="mx-auto mt-1.5 h-5 w-5 text-[#c2185b]" />;
+  }
   return (
     <svg
       viewBox="0 0 24 24"
@@ -26,15 +29,26 @@ function StoreIcon({ url }: { url: string }) {
   );
 }
 
-export function StoreQr({ links }: { links: Array<{ url: string; title: string }> }) {
+export function StoreQr({
+  links,
+  className = "",
+  stacked = false,
+}: {
+  links: Array<{ url: string; title: string }>;
+  className?: string;
+  // One code per row, for narrow columns.
+  stacked?: boolean;
+}) {
+  const isStore = links.some(({ url }) => /apps\.apple\.com|play\.google\.com/.test(url));
   return (
-    // Desktop only: nobody can scan a code shown on their own phone.
-    <div className="hidden shrink-0 rounded-xl bg-gradient-to-br from-[#ffe1ec] via-[#fff0f5] to-[#ffedd0] p-3 lg:block">
+    <div
+      className={`shrink-0 rounded-xl bg-gradient-to-br from-[#ffe1ec] via-[#fff0f5] to-[#ffedd0] p-3 ${className}`}
+    >
       <p className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#c2185b]">
         <ScanLine aria-hidden="true" className="h-3.5 w-3.5 motion-safe:animate-pulse" />
-        Scan to download
+        {isStore ? "Scan to download" : "Scan to open"}
       </p>
-      <ul className="mt-2 flex justify-center gap-2">
+      <ul className={`mt-2 flex justify-center gap-2 ${stacked ? "flex-col items-center" : ""}`}>
         {links.map(({ url, title }) => (
           <li
             key={url}

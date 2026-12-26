@@ -1,3 +1,5 @@
+import type { Project } from "@/components/nexa/data";
+
 // Adds campaign tags to store links so App Store Connect / Play Console can show
 // which page and button led to an install.
 //
@@ -35,4 +37,32 @@ export function trackStoreUrl(url: string, campaign: string): string {
   }
 
   return url;
+}
+
+const isStoreUrl = (url: string) => /apps\.apple\.com|play\.google\.com/.test(url);
+
+// Store listings worth opening by scanning. `source` shows up in Play Console, so product
+// and blog scans can be told apart. With `includeWeb`, a web product falls back to its site.
+// Extensions and npm packages are always left out, since a phone cannot install them.
+export function getQrLinks(
+  project: Project,
+  { source = "qr", includeWeb = false } = {},
+): Array<{ url: string; title: string }> {
+  if (project.comingSoon) return [];
+  const links = [
+    { label: project.primaryLabel, url: project.primaryUrl },
+    { label: project.secondaryLabel, url: project.secondaryUrl },
+  ].filter((link): link is { label: string | undefined; url: string } => Boolean(link.url));
+  const stores = links.filter((link) => isStoreUrl(link.url));
+
+  if (!stores.length) {
+    return includeWeb && project.category === "Web"
+      ? [{ url: project.primaryUrl, title: `QR code: open ${project.title}` }]
+      : [];
+  }
+  return stores.map(({ label, url }) => ({
+    // Short tag instead of trackStoreUrl: long links make a small code unscannable.
+    url: url.includes("play.google.com") ? `${url}&referrer=utm_source%3D${source}` : url,
+    title: `QR code: ${project.title} on ${label}`,
+  }));
 }

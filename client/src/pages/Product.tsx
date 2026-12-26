@@ -38,7 +38,7 @@ import {
   X,
 } from "lucide-react";
 import { useRoute } from "wouter";
-import { trackStoreUrl } from "@/lib/store-links";
+import { getQrLinks, trackStoreUrl } from "@/lib/store-links";
 
 // Live-site captures get a device frame; store screenshots already ship designed.
 const isCapture = (image: GalleryImage) =>
@@ -517,12 +517,7 @@ export default function Product() {
     ...captions[i],
   }));
 
-  const storeLinks = project.comingSoon
-    ? []
-    : [
-        { label: project.primaryLabel, url: project.primaryUrl },
-        { label: project.secondaryLabel, url: project.secondaryUrl },
-      ].filter((link) => /apps\.apple\.com|play\.google\.com/.test(link.url ?? ""));
+  const qrLinks = getQrLinks(project);
 
   const share = async () => {
     try {
@@ -638,15 +633,8 @@ export default function Product() {
                   </button>
                 </div>
               </div>
-              {storeLinks.length ? (
-                <StoreQr
-                  links={storeLinks.map(({ label, url }) => ({
-                    // Short tag instead of trackStoreUrl: long links make a small code unscannable.
-                    url: url!.includes("play.google.com") ? `${url}&referrer=utm_source%3Dqr` : url!,
-                    title: `QR code: ${project.title} on ${label}`,
-                  }))}
-                />
-              ) : null}
+              {/* Desktop only: nobody can scan a code shown on their own phone. */}
+              {qrLinks.length ? <StoreQr links={qrLinks} className="hidden lg:block" /> : null}
             </div>
           </header>
 

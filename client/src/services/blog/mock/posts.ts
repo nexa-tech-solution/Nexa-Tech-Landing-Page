@@ -47,6 +47,72 @@ type PostMeta = {
 // Newest first, as the list endpoint would return them.
 const meta: PostMeta[] = [
   {
+    slug: "how-to-tell-if-a-text-is-a-scam",
+    title: "How to tell if a text message is a scam: 8 warning signs",
+    excerpt:
+      "Fake bank alerts, parcel fees and \"Hi Mum\" texts follow the same patterns. Eight signs to look for, a safe way to check, and what to do if you tapped.",
+    tag: "Product",
+    publishedAt: "2026-12-26",
+    author: "Ethan",
+    cover: "/graphic/safekin-scam-checker.webp",
+    relatedProject: "safekin-scam-checker",
+  },
+  {
+    slug: "cute-outfit-ideas-dress-up-game",
+    title: "10 cute outfit ideas to try in a dress up game",
+    excerpt:
+      "Ten doll outfits to copy, from a cozy cafe date to a snow day, with matching hair, makeup and scenes, plus a simple formula for making your own.",
+    tag: "Product",
+    publishedAt: "2026-12-26",
+    author: "Tina",
+    cover: "/graphic/lumi-doll-dress-up-studio.webp",
+    relatedProject: "lumi-doll-dress-up-studio",
+  },
+  {
+    slug: "how-to-protect-elderly-parents-from-scams",
+    title: "How to protect elderly parents from scams: a family plan",
+    excerpt:
+      "One simple rule, a family code word and six steps you can set up in an afternoon. What to say to your parents, and what to do if money is already gone.",
+    tag: "Product",
+    publishedAt: "2026-12-26",
+    author: "Tina",
+    cover: "/graphic/safekin-scam-checker.webp",
+    relatedProject: "safekin-scam-checker",
+  },
+  {
+    slug: "offline-strategy-games-beginner-tips",
+    title: "Offline strategy games: 9 beginner tips to conquer the world",
+    excerpt:
+      "How to win your first grand strategy campaign: build income, fight one neighbor at a time, prevent revolts, and choose a game that truly works offline.",
+    tag: "Product",
+    publishedAt: "2026-12-26",
+    author: "Ethan",
+    cover: "/graphic/war-territory.webp",
+    relatedProject: "war-territory",
+  },
+  {
+    slug: "bedtime-routine-for-toddlers",
+    title: "A simple bedtime routine for toddlers in 30 minutes",
+    excerpt:
+      "Wash, brush teeth, one story, lights out. A calm routine you can repeat every night, how to pick a bedtime story, and fixes for \"one more story!\"",
+    tag: "Product",
+    publishedAt: "2026-12-26",
+    author: "Tina",
+    cover: "/graphic/dreams-bedtime-stories.webp",
+    relatedProject: "dreams-bedtime-stories",
+  },
+  {
+    slug: "how-to-record-a-lecture-and-take-notes",
+    title: "How to record a lecture and turn it into useful notes",
+    excerpt:
+      "Ask permission, place your phone well, bookmark key moments and review only those. A simple method that turns an hour of audio into one page.",
+    tag: "Product",
+    publishedAt: "2026-12-26",
+    author: "Ethan",
+    cover: "/graphic/ai-lecture-recorder.webp",
+    relatedProject: "ai-lecture-recorder",
+  },
+  {
     slug: "best-coloring-apps-for-kids",
     title: "How to choose the best coloring app for kids: a parent's checklist",
     excerpt:

@@ -5,7 +5,12 @@ import {
   formatPostDate,
   getPostPath,
 } from "@/components/nexa/blog-ui";
-import { getProjectBySlug, getProjectPath } from "@/components/nexa/data";
+import {
+  getProjectBySlug,
+  getProjectPath,
+  getProjectSlug,
+  type Project,
+} from "@/components/nexa/data";
 import {
   ProjectAvatar,
   SiteFooter,
@@ -16,7 +21,9 @@ import {
   TableOfContents,
   usePreparedPost,
 } from "@/components/nexa/post-content";
+import { StoreQr } from "@/components/nexa/store-qr";
 import { getPostStructuredData } from "@/lib/seo";
+import { getQrLinks, trackStoreUrl } from "@/lib/store-links";
 import NotFound from "@/pages/not-found";
 import { usePost, usePosts } from "@/services/blog";
 import { ArrowLeft, ArrowUpRight, Check, Link2 } from "lucide-react";
@@ -50,6 +57,84 @@ function CoverFigure({ src, alt }: { src: string; alt: string }) {
         }
       />
     </figure>
+  );
+}
+
+// Sticky column beside the article (xl+), so the code stays in view while reading.
+function ProductRail({ project }: { project: Project }) {
+  const qrLinks = getQrLinks(project, { source: "qr-blog", includeWeb: true });
+  if (!qrLinks.length) return null;
+  return (
+    <div className="sticky top-28 ml-auto w-[172px]">
+      <a href={getProjectPath(project)} className="group flex items-center gap-2.5">
+        <ProjectAvatar project={project} className="h-9 w-9 text-xs" />
+        <p className="line-clamp-2 min-w-0 text-sm font-semibold leading-5 group-hover:text-[#ea4c89]">
+          {project.title}
+        </p>
+      </a>
+      <StoreQr links={qrLinks} stacked className="mt-3" />
+    </div>
+  );
+}
+
+// End-of-post card: store buttons for phones, plus the QR code where the rail does not fit.
+function ProductCard({ project }: { project: Project }) {
+  const qrLinks = getQrLinks(project, { source: "qr-blog", includeWeb: true });
+  const buttons = project.comingSoon
+    ? []
+    : [
+        { label: project.primaryLabel, url: project.primaryUrl },
+        { label: project.secondaryLabel, url: project.secondaryUrl },
+      ].filter((link) => link.url);
+  return (
+    <section
+      aria-label={project.title}
+      className="mt-14 flex items-center justify-between gap-6 rounded-2xl border border-[#e7e7e9] p-5"
+    >
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-4">
+          <ProjectAvatar project={project} className="h-12 w-12 text-sm" />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9e9ea7]">
+              Mentioned in this post
+            </p>
+            <p className="mt-1 font-semibold">{project.title}</p>
+          </div>
+        </div>
+        <p className="mt-4 text-[15px] leading-6 text-[#6e6d7a]">{project.description}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          {buttons.map((link, index) => (
+            <a
+              key={link.url}
+              href={trackStoreUrl(link.url!, `${getProjectSlug(project)}-blog`)}
+              target="_blank"
+              rel="noreferrer"
+              className={`inline-flex h-11 items-center gap-1.5 rounded-full px-5 text-sm font-semibold transition ${
+                index === 0
+                  ? "bg-[#ea4c89] text-white hover:bg-[#f082ac]"
+                  : "border border-[#e7e7e9] hover:border-[#dbdbde]"
+              }`}
+            >
+              {link.label}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          ))}
+          <a
+            href={getProjectPath(project)}
+            className="inline-flex h-11 items-center px-2 text-sm font-semibold hover:text-[#6e6d7a]"
+          >
+            Case study
+          </a>
+        </div>
+      </div>
+      {qrLinks.length ? (
+        <StoreQr
+          links={qrLinks}
+          stacked={qrLinks.length > 1}
+          className="hidden md:block xl:hidden"
+        />
+      ) : null}
+    </section>
   );
 }
 
@@ -168,24 +253,7 @@ export default function BlogPost() {
               <div className="mx-auto max-w-[680px] lg:mx-0">
                 <PostContent html={html} />
 
-                {project ? (
-                  <a
-                    href={getProjectPath(project)}
-                    className="group mt-14 flex items-center gap-4 rounded-2xl border border-[#e7e7e9] p-4 transition hover:shadow-[0_10px_40px_rgba(13,12,34,0.08)]"
-                  >
-                    <ProjectAvatar project={project} className="h-12 w-12 text-sm" />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9e9ea7]">
-                        Mentioned in this post
-                      </p>
-                      <p className="mt-1 truncate font-semibold">{project.title}</p>
-                    </div>
-                    <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold sm:flex">
-                      Case study
-                      <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </a>
-                ) : null}
+                {project ? <ProductCard project={project} /> : null}
 
                 <a
                   href="/services"
@@ -205,6 +273,12 @@ export default function BlogPost() {
                   </span>
                 </a>
               </div>
+
+              {project ? (
+                <aside aria-label={`Get ${project.title}`} className="hidden xl:block">
+                  <ProductRail project={project} />
+                </aside>
+              ) : null}
             </div>
           </article>
         ) : null}
