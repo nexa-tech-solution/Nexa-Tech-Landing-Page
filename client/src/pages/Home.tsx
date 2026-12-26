@@ -1,5 +1,5 @@
 import Seo from "@/components/seo/Seo";
-import { faqItems, projects, socials, team } from "@/components/nexa/data";
+import { faqItems, projects, shippedCounts, socials, team } from "@/components/nexa/data";
 import { ShotCard, SiteFooter, SiteHeader } from "@/components/nexa/layout";
 import { Roadmap } from "@/components/nexa/roadmap";
 import { TechMarquee } from "@/components/nexa/tech-marquee";
@@ -335,8 +335,8 @@ export default function Home() {
               <dl className="grid grid-cols-2 gap-x-10 gap-y-6 sm:grid-cols-4 lg:pb-2">
                 {[
                   { to: 2024, from: 2015, label: "Founded" },
-                  { to: 20, suffix: "+", label: "Products shipped" },
-                  { to: 14, label: "Mobile apps" },
+                  { to: shippedCounts.products, label: "Products shipped" },
+                  { to: shippedCounts.mobileApps, label: "Mobile apps" },
                   { to: 3, label: "Platforms" },
                 ].map(({ label, ...count }, index) => (
                   <div key={label}>

@@ -3197,6 +3197,13 @@ export type RoadmapPhase = {
   result: string;
 };
 
+// Counted from `projects`, so the About numbers stay right as products are added.
+const shipped = projects.filter((project) => !project.comingSoon);
+export const shippedCounts = {
+  products: shipped.length,
+  mobileApps: shipped.filter((project) => project.category === "Mobile").length,
+};
+
 // Company timeline for the About section. Founded in 2024; edit periods and
 // results here as the real numbers come in.
 export const roadmap: RoadmapPhase[] = [
@@ -3238,7 +3245,7 @@ export const roadmap: RoadmapPhase[] = [
     status: "now",
     title: "Focused tools and AI",
     summary:
-      "Apps built for specific jobs, from site reports to study sessions, with AI only where it clearly helps.",
+      "Apps built for specific jobs, from site reports to scam checks, plus cozy games and stories, with AI only where it clearly helps.",
     projects: [
       "FieldStamp: GPS Camera",
       "Live Lecture AI: Recorder",
@@ -3248,16 +3255,21 @@ export const roadmap: RoadmapPhase[] = [
       "World Time Buddy",
       "Clean & Free up your space",
       "Dayflow: ADHD Visual Planner",
+      "Hablito",
+      "Coc: Classic Board Games",
+      "War Territory",
+      "Dreams: Bedtime Stories",
+      "Lumi Doll: Dress up Studio",
+      "SafeKin: Scam Checker & Alerts",
     ],
-    result: "20 products across web, mobile and the browser, 14 of them mobile apps.",
+    result: `${shippedCounts.products} products across web, mobile and the browser, ${shippedCounts.mobileApps} of them mobile apps.`,
   },
   {
     period: "Next",
     status: "planned",
-    title: "Launching next, building with partners",
+    title: "Building with partners",
     summary:
-      "Hablito is in store review now. After that, we take what we learned shipping our own products into work for clients, while keeping our apps growing.",
-    projects: ["Hablito"],
+      "We take what we learned shipping our own products into work for clients, while keeping our apps growing.",
     plans: [
       "Client and partner product builds",
       "More open-source packages from our shared code",
