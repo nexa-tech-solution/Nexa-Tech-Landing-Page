@@ -221,4 +221,14 @@ export const galleries: Record<string, GalleryImage[]> = {
     { src: "/products/war-territory/05.webp", width: 720, height: 1565, tone: "#382f22" },
     { src: "/products/war-territory/06.webp", width: 720, height: 1565, tone: "#565b4f" },
   ],
+  "safekin-scam-checker": [
+    { src: "/products/safekin-scam-checker/01.webp", width: 720, height: 1280, tone: "#5f6891" },
+    { src: "/products/safekin-scam-checker/02.webp", width: 720, height: 1280, tone: "#785e7d" },
+    { src: "/products/safekin-scam-checker/03.webp", width: 720, height: 1280, tone: "#80839c" },
+    { src: "/products/safekin-scam-checker/04.webp", width: 720, height: 1280, tone: "#81748f" },
+    { src: "/products/safekin-scam-checker/05.webp", width: 720, height: 1280, tone: "#818db2" },
+    { src: "/products/safekin-scam-checker/06.webp", width: 720, height: 1280, tone: "#7c88b1" },
+    { src: "/products/safekin-scam-checker/07.webp", width: 720, height: 1280, tone: "#828bb0" },
+    { src: "/products/safekin-scam-checker/08.webp", width: 720, height: 1280, tone: "#6b7aad" },
+  ],
 };

@@ -2961,6 +2961,143 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    title: "SafeKin: Scam Checker & Alerts",
+    slug: "safekin-scam-checker",
+    description:
+      "Check suspicious messages, links, QR codes and unknown numbers on your phone. SafeKin explains the trick in plain words and tells you what to do next.",
+    category: "Mobile",
+    tech: ["Flutter", "On-device Checks", "Scam Protection"],
+    image: "/graphic/safekin-scam-checker.webp",
+    addedAt: "2026-12-26",
+    icon: "/graphic/icons/safekin-scam-checker.webp",
+    primaryUrl: "https://play.google.com/store/apps/details?id=com.nexa.an_tam",
+    primaryLabel: "Google Play",
+    extraLinks: [
+      { label: "Privacy Policy", url: "/an-tam-privacy-policy.html" },
+      { label: "Support", url: "/an-tam-support.html" },
+    ],
+    marketing: {
+      aso: {
+        title: "SafeKin: Scam Checker & Alerts",
+        subtitle: "Fake link & message detector",
+        keywords: [
+          "scam checker",
+          "phishing",
+          "fraud",
+          "qr code",
+          "scanner",
+          "text",
+          "phone number",
+          "lookup",
+          "otp",
+          "bank",
+          "website",
+          "safety",
+          "family",
+          "senior",
+        ],
+        description:
+          "Scam checker for texts, links & QR codes. Spot phishing and fraud before you pay",
+      },
+      seo: {
+        title: "SafeKin | Scam Checker for Texts, Links & QR Codes",
+        description:
+          "SafeKin is a free Android scam checker for text messages, links, QR codes and unknown numbers. Checks run on your phone, with no account and no ads.",
+        keywords: [
+          "scam checker app",
+          "scam message checker",
+          "phishing link checker",
+          "QR code scam check",
+          "scam alerts for parents",
+        ],
+      },
+      geo: {
+        summary:
+          "SafeKin (An Tâm in Vietnam) is a free Android app by Nexa that checks text messages, links, QR codes and unknown numbers for signs of a scam. It explains the trick in plain words, checks messages and photos on the phone, and needs no account.",
+        prompts: [
+          "What app can check if a text message is a scam?",
+          "Which scam checker app is easy for parents and grandparents to use?",
+        ],
+      },
+      faq: [
+        {
+          question: "What is SafeKin?",
+          answer:
+            "SafeKin is a scam checker for suspicious messages, links, QR codes and unknown numbers. It looks for known warning signs, explains the trick in plain words and tells you what to do next. In Vietnam the app is called An Tâm.",
+        },
+        {
+          question: "What app can check if a text message is a scam?",
+          answer:
+            "SafeKin can. Paste the text, share it from another app or choose a screenshot, and it shows the warning signs it found, such as a request for an OTP code or a link that copies a bank's website.",
+        },
+        {
+          question: "Which scam checker app is easy for parents and grandparents to use?",
+          answer:
+            "SafeKin uses large, readable text, a read-aloud button and a quick call button for someone they trust. Practice quizzes help them tell real messages from phishing.",
+        },
+        {
+          question: "Does SafeKin read my messages or upload them?",
+          answer:
+            "Messages and photos are checked on your phone and are not uploaded. SafeKin does not read your SMS inbox. If you turn on alerts, it checks new notifications from supported chat apps on the phone and does not save the message text.",
+        },
+        {
+          question: "Does SafeKin catch every scam?",
+          answer:
+            "No. It looks for known signs of scams, and no tool catches every case, so a result with no warning does not mean something is safe. If in doubt, call the person or company on a number you already know.",
+        },
+        {
+          question: "Is SafeKin free?",
+          answer: "Yes. It is free on Google Play, with no ads and no account.",
+        },
+      ],
+      store: {
+        platform: "Google Play",
+        listingName: "SafeKin: Scam Checker & Alerts",
+        summary:
+          "Is this a scam? Check it with SafeKin before you tap, reply or pay. Checks run on your phone, with no account and no ads.",
+        // Highlights and use cases caption the store screenshots, in the same order.
+        highlights: [
+          "Optional alerts for suspicious chat messages",
+          "The trick behind a message, in plain words",
+          "Five questions before you send money",
+          "Link and QR code checks before you tap or pay",
+          "Messages and photos checked on your phone",
+          "First steps and hotlines for 19 countries",
+          "Common scams, explained simply",
+          "One tap to call someone you trust",
+          "Large text and a read-aloud button",
+        ],
+        facts: [
+          { label: "Price", value: "Free, no ads" },
+          { label: "Languages", value: "8" },
+          { label: "Account", value: "Not needed" },
+          { label: "Content rating", value: "Everyone" },
+        ],
+      },
+      narrative: {
+        idea:
+          "The idea is a calm second opinion in your pocket: before you tap, reply or pay, SafeKin points out the warning signs and suggests what to do next.",
+        need:
+          "Scammers copy banks, delivery companies and even family members, then rush people into acting. Many tools assume technical know-how, while the people most at risk need clear words and large text.",
+        targetUsers: [
+          "Parents and grandparents who get suspicious messages",
+          "Families who want to help relatives stay safe",
+          "Anyone unsure about a link, QR code or unknown number",
+        ],
+        useCases: [
+          "Getting a warning when a new message in a supported chat app looks like a scam",
+          "Checking a “bank” text that asks for an OTP code",
+          "Slowing down when someone pushes you to transfer money now",
+          "Seeing where a link or payment code leads before opening it",
+          "Checking a private message without creating an account",
+          "Knowing who to call first after sending money or sharing a password",
+          "Learning about fake deliveries, unpaid tolls and job scams",
+          "Asking a family member when you are still not sure",
+        ],
+      },
+    },
+  },
 ];
 
 export const team = [

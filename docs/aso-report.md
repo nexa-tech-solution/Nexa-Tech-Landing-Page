@@ -25,6 +25,7 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 | [Hablito](/work/hablito) | 30/30 | 23/30 | 94/100 | 75/80 | ✓ |
 | [Dreams: Bedtime Stories](/work/dreams-bedtime-stories) | 23/30 | 24/30 | 93/100 | 49/80 | ✓ |
 | [Lumi Doll: Dress up Studio](/work/lumi-doll-dress-up-studio) | 26/30 | 28/30 | 96/100 | 75/80 | ✓ |
+| [SafeKin: Scam Checker & Alerts](/work/safekin-scam-checker) | 30/30 | 28/30 | 93/100 | 80/80 | ✓ |
 
 ### Tarot Destiny: Daily Reading
 - Title: `Tarot Destiny: Daily Reading`
@@ -157,3 +158,10 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - iOS keyword field (deduped, no spaces): `games,makeover,outfit,stylist,anime,avatar,cute,wardrobe,closet,hairstyle,princess,photo,offline`
 - Already in title/subtitle (removed): dress, up
 - Play short description: `Style your own doll with outfits, hairstyles and makeup, then snap a photo.`
+
+### SafeKin: Scam Checker & Alerts
+- Title: `SafeKin: Scam Checker & Alerts`
+- Subtitle: `Fake link & message detector`
+- iOS keyword field (deduped, no spaces): `phishing,fraud,qr,code,scanner,text,phone,number,lookup,otp,bank,website,safety,family,senior`
+- Already in title/subtitle (removed): scam, checker
+- Play short description: `Scam checker for texts, links & QR codes. Spot phishing and fraud before you pay`
