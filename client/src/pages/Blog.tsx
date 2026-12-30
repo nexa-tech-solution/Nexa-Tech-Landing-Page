@@ -250,7 +250,7 @@ export default function Blog() {
               </p>
             </div>
             <a href="/#contact" className="btn-dark self-start md:self-auto">
-              Start a project <ArrowRight className="h-4 w-4" />
+              Contact <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </section>

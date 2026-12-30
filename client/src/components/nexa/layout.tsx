@@ -19,6 +19,8 @@ export const navLinks = [
   ["Blog", "/blog"],
   ["Contact", "/#contact"],
 ];
+// The header has its own Contact button, so its menu skips that link.
+const headerLinks = navLinks.filter(([, href]) => href !== "/#contact");
 
 export function NexaLogo() {
   return (
@@ -165,7 +167,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-10">
           <NexaLogo />
           <div className="hidden items-center gap-7 lg:flex">
-            {navLinks.map(([label, href]) => (
+            {headerLinks.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
@@ -186,7 +188,7 @@ export function SiteHeader() {
             GitHub
           </a>
           <a href="/#contact" className="btn-dark">
-            Start a project
+            Contact
           </a>
           <button
             type="button"
@@ -205,7 +207,7 @@ export function SiteHeader() {
       </nav>
       {menuOpen && (
         <div className="border-t border-[#e7e7e9] px-5 py-4 lg:hidden">
-          {navLinks.map(([label, href]) => (
+          {headerLinks.map(([label, href]) => (
             <a
               key={href}
               href={href}
