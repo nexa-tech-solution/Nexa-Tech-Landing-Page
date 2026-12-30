@@ -134,6 +134,13 @@ function ContactForm() {
           .
         </p>
       )}
+      <p className="text-sm text-[#6e6d7a]">
+        We use your details only to reply to you. See our{" "}
+        <a className="underline hover:text-[#0d0c22]" href="/privacy">
+          Privacy Policy
+        </a>
+        .
+      </p>
       <button
         className="btn-dark mt-1 justify-self-start"
         type="submit"

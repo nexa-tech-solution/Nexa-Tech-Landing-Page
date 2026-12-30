@@ -256,7 +256,7 @@ export default function BlogPost() {
                 {project ? <ProductCard project={project} /> : null}
 
                 <a
-                  href="/services"
+                  href="/#contact"
                   className="group mt-4 flex items-center gap-4 rounded-2xl bg-[#fff1f6] p-4 transition hover:shadow-[0_10px_40px_rgba(13,12,34,0.08)]"
                 >
                   <div className="min-w-0 flex-1">
@@ -268,7 +268,7 @@ export default function BlogPost() {
                     </p>
                   </div>
                   <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold sm:flex">
-                    Our services
+                    Get in touch
                     <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                 </a>

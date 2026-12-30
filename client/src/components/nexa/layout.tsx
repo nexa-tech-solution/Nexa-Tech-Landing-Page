@@ -1,6 +1,5 @@
 import { getProjectPath, socials, type Project } from "@/components/nexa/data";
 import {
-  Eye,
   Github,
   Heart,
   Linkedin,
@@ -14,23 +13,12 @@ import { ChatLauncher, gmailComposeUrl } from "@/components/nexa/chat-launcher";
 
 export const navLinks = [
   ["Explore", "/#work"],
-  ["Services", "/services"],
   ["About", "/#about"],
   ["Team", "/#team"],
   ["FAQ", "/#faq"],
   ["Blog", "/blog"],
   ["Contact", "/#contact"],
 ];
-
-// Stable pseudo-stats per project so the shot meta row feels alive.
-export function shotStats(title: string) {
-  let hash = 0;
-  for (const char of title) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  return {
-    likes: 40 + (hash % 260),
-    views: `${1 + ((hash >>> 8) % 40)}.${(hash % 9) + 1}k`,
-  };
-}
 
 export function NexaLogo() {
   return (
@@ -90,7 +78,6 @@ export function ShotCard({
   index: number;
 }) {
   const reveal = useReveal<HTMLLIElement>((index % 4) * 50);
-  const { likes, views } = shotStats(project.title);
   const [liked, setLiked] = useState(false);
   const path = getProjectPath(project);
 
@@ -162,18 +149,6 @@ export function ShotCard({
             {project.category}
           </span>
         </a>
-        <div className="flex shrink-0 items-center gap-3 text-[#9e9ea7]">
-          <span className="flex items-center gap-1">
-            <Heart
-              className={`h-3.5 w-3.5 ${liked ? "fill-[#ea4c89] text-[#ea4c89]" : "fill-current"}`}
-            />
-            {likes + (liked ? 1 : 0)}
-          </span>
-          <span className="flex items-center gap-1">
-            <Eye className="h-3.5 w-3.5" />
-            {views}
-          </span>
-        </div>
       </div>
     </li>
   );

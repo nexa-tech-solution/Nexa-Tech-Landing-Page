@@ -17,7 +17,6 @@ import {
   ShotCard,
   SiteFooter,
   SiteHeader,
-  shotStats,
 } from "@/components/nexa/layout";
 import { DEFAULT_OG_IMAGE, getAppleAppId, getProjectStructuredData } from "@/lib/seo";
 import NotFound from "@/pages/not-found";
@@ -32,7 +31,6 @@ import {
   Clock,
   ChevronLeft,
   ChevronRight,
-  Eye,
   Heart,
   Share2,
   X,
@@ -475,7 +473,6 @@ export default function Product() {
   // Each product gets its own CTA backdrop, tinted with its screenshots' colour.
   const ctaIndex = projects.indexOf(project);
   const ctaAccent = gallery.length ? glowOf(gallery) : "234, 76, 137";
-  const { likes, views } = shotStats(project.title);
   // Web builds often share artwork with their app twin; borrow its icon.
   const avatarProject = project.icon
     ? project
@@ -867,14 +864,6 @@ export default function Product() {
                 {copied ? "Link copied" : "Share"}
               </button>
             </div>
-            <div className="mt-8 flex justify-center gap-6 text-sm text-white/50">
-              <span className="flex items-center gap-1.5">
-                <Heart className="h-4 w-4" /> {likes + (liked ? 1 : 0)}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Eye className="h-4 w-4" /> {views}
-              </span>
-            </div>
           </section>
         </article>
 
@@ -902,7 +891,7 @@ export default function Product() {
               <h2 className="font-semibold">More by Nexa Tech</h2>
               <div className="flex items-center gap-5">
                 <a
-                  href="/services"
+                  href="/#contact"
                   className="text-sm font-semibold text-[#3d3d4e] hover:text-[#ea4c89]"
                 >
                   Build an app like this

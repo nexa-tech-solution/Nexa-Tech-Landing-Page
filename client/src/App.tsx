@@ -31,7 +31,6 @@ const Home = lazyPage(() => import("@/pages/Home"));
 const Product = lazyPage(() => import("@/pages/Product"));
 const Dashboard = lazyPage(() => import("@/pages/Dashboard"));
 const Blog = lazyPage(() => import("@/pages/Blog"));
-const Services = lazyPage(() => import("@/pages/Services"));
 const BlogPost = lazyPage(() => import("@/pages/BlogPost"));
 const Privacy = lazyPage(() => import("@/pages/Privacy"));
 const Terms = lazyPage(() => import("@/pages/Terms"));
@@ -41,7 +40,6 @@ const loaders = {
   product: Product.load,
   dashboard: Dashboard.load,
   blog: Blog.load,
-  services: Services.load,
   blogPost: BlogPost.load,
   privacy: Privacy.load,
   terms: Terms.load,
@@ -52,7 +50,6 @@ function loaderFor(pathname: string) {
   if (pathname === "/") return loaders.home;
   if (pathname.startsWith("/dashboard")) return loaders.dashboard;
   if (pathname.startsWith("/work/")) return loaders.product;
-  if (pathname === "/services") return loaders.services;
   if (pathname === "/blog") return loaders.blog;
   if (pathname.startsWith("/blog/")) return loaders.blogPost;
   if (pathname === "/privacy") return loaders.privacy;
@@ -74,7 +71,6 @@ function usePreloadPages() {
     const preload = () =>
       [
         loaders.home,
-        loaders.services,
         loaders.blog,
         loaders.blogPost,
         loaders.product,
@@ -189,7 +185,6 @@ function Router() {
         <Route path="/dashboard/settings" component={Dashboard} />
         <Route path="/dashboard/contacts" component={Dashboard} />
         <Route path="/work/:slug" component={Product} />
-        <Route path="/services" component={Services} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/privacy" component={Privacy} />

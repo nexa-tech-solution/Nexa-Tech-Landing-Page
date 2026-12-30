@@ -6,7 +6,6 @@ import { JSDOM } from "jsdom";
 import { Analytics } from "@vercel/analytics/react";
 import TurndownService from "turndown";
 import { faqItems, getProjectSlug, socials } from "@/components/nexa/data";
-import { HOURLY_RATE, serviceFaq, services } from "@/pages/Services";
 import { preparePostHtml } from "@/components/nexa/post-content";
 import { SITE_NAME, SOCIAL_LINKS } from "@/lib/seo";
 import App, { preloadPage } from "./App";
@@ -47,7 +46,6 @@ export async function getRoutes(): Promise<SitemapEntry[]> {
   const posts = await blogApi.list();
   return [
     { path: "/", group: "pages" },
-    { path: "/services", group: "pages" },
     { path: "/privacy", group: "pages" },
     { path: "/terms", group: "pages" },
     { path: "/blog", group: "pages", lastmod: posts.map((p) => p.publishedAt).sort().at(-1) },
@@ -167,28 +165,12 @@ export async function getLlmsFiles(siteUrl: string): Promise<Record<string, stri
       .join("\n\n");
   }
 
-  files["/services.md"] = [
-    `# ${SITE_NAME} services`,
-    `> Hire ${SITE_NAME} developers at $${HOURLY_RATE} per hour per developer, or order a fixed-scope package. Packages: ${services.map((s) => s.title).join(", ")}.`,
-    `- Page: ${abs("/services")}\n- Contact: ${socials.email}`,
-    `## Packages\n\n${services
-      .map(
-        (s) =>
-          `### ${s.title}\n\n${s.tagline}\n\nIncludes: ${s.deliverables.join(", ")}.\n\nHow it works:\n${s.flow
-            .map((n, i) => `${i + 1}. **${n.label}**${n.note ? `: ${n.note}` : ""}`)
-            .join("\n")}`,
-      )
-      .join("\n\n")}`,
-    `## FAQ\n\n${faqMd(serviceFaq)}`,
-  ].join("\n\n");
-
   const about = `${SITE_NAME} is ${seoDefaults.description.replace(/^Nexa Tech /, "a product studio that ")}`;
 
   files["/llms.txt"] = [
     `# ${SITE_NAME}`,
     `> ${about}`,
     `${SITE_NAME} designs, builds and maintains its own mobile apps, web tools, browser extensions and open-source React Native libraries, and builds software for clients. Contact: ${socials.email}. Profiles: ${SOCIAL_LINKS.join(", ")}.`,
-    `## Services\n\n- [Services and pricing](${abs("/services.md")}): hire developers at $${HOURLY_RATE}/hour or order a package (${services.map((s) => s.title).join(", ")})`,
     `## Products\n\n${projects
       .map((p) => `- [${p.title}](${abs(getProjectPath(p))}.md): ${p.marketing?.geo.summary ?? p.description}`)
       .join("\n")}`,
@@ -200,7 +182,6 @@ export async function getLlmsFiles(siteUrl: string): Promise<Record<string, stri
     `# ${SITE_NAME}`,
     `> ${about}`,
     `## About\n\n${faqMd(faqItems)}`,
-    files["/services.md"],
     ...projects.map((p) => files[`/work/${getProjectSlug(p)}.md`]),
     ...posts.map((p) => files[`/blog/${p.slug}.md`]),
   ].join("\n\n---\n\n");

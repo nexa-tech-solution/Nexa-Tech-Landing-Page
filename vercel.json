@@ -6,6 +6,11 @@
       "source": "/work/resize-image",
       "destination": "/work/quick-image-pdf-resizer",
       "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
