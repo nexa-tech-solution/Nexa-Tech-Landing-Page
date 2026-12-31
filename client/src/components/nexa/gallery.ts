@@ -5,6 +5,8 @@ export type GalleryImage = {
   width: number;
   height: number;
   tone: string;
+  // Describes what is on screen; falls back to the feature caption.
+  alt?: string;
 };
 
 export const galleries: Record<string, GalleryImage[]> = {
@@ -72,12 +74,12 @@ export const galleries: Record<string, GalleryImage[]> = {
     { src: "/products/dreams-bedtime-stories/06.webp", width: 720, height: 1280, tone: "#a69eb7" },
   ],
   "lumi-doll-dress-up-studio": [
-    { src: "/products/lumi-doll-dress-up-studio/01.webp", width: 720, height: 1565, tone: "#d99cac" },
-    { src: "/products/lumi-doll-dress-up-studio/02.webp", width: 720, height: 1565, tone: "#d89caa" },
-    { src: "/products/lumi-doll-dress-up-studio/03.webp", width: 720, height: 1565, tone: "#d79cac" },
-    { src: "/products/lumi-doll-dress-up-studio/04.webp", width: 720, height: 1565, tone: "#daa0b2" },
-    { src: "/products/lumi-doll-dress-up-studio/05.webp", width: 720, height: 1565, tone: "#db92a1" },
-    { src: "/products/lumi-doll-dress-up-studio/06.webp", width: 720, height: 1565, tone: "#daa6b4" },
+    { src: "/products/lumi-doll-dress-up-studio/01.webp", width: 720, height: 1565, tone: "#d99cac", alt: "Doll in a pink plaid pinafore dress with the dress wardrobe open in Lumi Doll" },
+    { src: "/products/lumi-doll-dress-up-studio/02.webp", width: 720, height: 1565, tone: "#d89caa", alt: "Doll with long ginger waves and a pearl flower headband next to the hair color palette" },
+    { src: "/products/lumi-doll-dress-up-studio/03.webp", width: 720, height: 1565, tone: "#d79cac", alt: "Doll in a sailor cardigan and plaid skirt with skirts, shorts and jeans to choose from" },
+    { src: "/products/lumi-doll-dress-up-studio/04.webp", width: 720, height: 1565, tone: "#daa0b2", alt: "Doll with lilac twin tails and the lip tint and blush colors in the makeup tab" },
+    { src: "/products/lumi-doll-dress-up-studio/05.webp", width: 720, height: 1565, tone: "#db92a1", alt: "Shuffled look with a straw bow hat, sailor cardigan, plaid skirt and knit leg warmers" },
+    { src: "/products/lumi-doll-dress-up-studio/06.webp", width: 720, height: 1565, tone: "#daa6b4", alt: "Doll in a blue frill dress in the cherry blossom park scene of the photo studio" },
   ],
   "scanqr": [
     { src: "/products/scanqr/01.webp", width: 720, height: 1564, tone: "#939099" },

@@ -18,7 +18,12 @@ import {
   SiteFooter,
   SiteHeader,
 } from "@/components/nexa/layout";
-import { DEFAULT_OG_IMAGE, getAppleAppId, getProjectStructuredData } from "@/lib/seo";
+import {
+  DEFAULT_OG_IMAGE,
+  getAppleAppId,
+  getOperatingSystem,
+  getProjectStructuredData,
+} from "@/lib/seo";
 import NotFound from "@/pages/not-found";
 import { usePosts } from "@/services/blog";
 import { PostCard } from "@/components/nexa/blog-ui";
@@ -176,7 +181,7 @@ function Shot({
     >
       <img
         src={image.src}
-        alt={screen.title ?? screen.alt ?? ""}
+        alt={image.alt ?? screen.title ?? screen.alt ?? ""}
         width={image.width}
         height={image.height}
         loading="lazy"
@@ -428,9 +433,9 @@ function Videos({ videos, title }: { videos: NonNullable<Project["videos"]>; tit
 function Chapter({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section className="grid grid-cols-1 gap-6 border-t border-[#ececee] pt-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
-      <p className="font-display text-sm font-bold uppercase tracking-[0.14em] text-[#9e9ea7]">
+      <h2 className="font-display text-sm font-bold uppercase tracking-[0.14em] text-[#9e9ea7]">
         {label}
-      </p>
+      </h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
@@ -466,7 +471,7 @@ export default function Product() {
   const relatedProjects = getRelatedProjects(project, 4);
   const relatedPosts = allPosts
     .filter((post) => post.relatedProject === getProjectSlug(project))
-    .slice(0, 3);
+    .slice(0, 6);
   const image = project.image ?? DEFAULT_OG_IMAGE;
   const gallery = galleries[getProjectSlug(project)] ?? [];
   const library = libraries[getProjectSlug(project)] ?? [];
@@ -495,7 +500,13 @@ export default function Product() {
     (keyword) => !project.tech.includes(keyword),
   );
   const meta = [
-    { label: "Platform", value: store?.platform ?? project.category },
+    {
+      label: "Platform",
+      value:
+        project.category === "Mobile"
+          ? getOperatingSystem(project).replace(", ", " & ")
+          : (store?.platform ?? project.category),
+    },
     ...(store?.facts ?? []),
     { label: "Stack", value: project.tech.join(", ") },
   ].slice(0, 4);
@@ -533,6 +544,7 @@ export default function Product() {
         description={seo?.description ?? project.description}
         path={detailPath}
         image={image}
+        imageAlt={`${project.title} preview artwork`}
         structuredData={getProjectStructuredData(project)}
         appleAppId={project.comingSoon ? undefined : getAppleAppId(project)}
       />
@@ -636,7 +648,7 @@ export default function Product() {
           </header>
 
           <figure className="mt-12 overflow-hidden rounded-3xl bg-[#f3f3f4] md:mt-16">
-            <img src={image} alt={project.title} className="h-auto w-full" />
+            <img src={image} alt={`${project.title} preview artwork`} className="h-auto w-full" />
           </figure>
 
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
@@ -871,7 +883,7 @@ export default function Product() {
           <section className="mx-auto mt-24 max-w-[1200px]" aria-labelledby="from-the-blog">
             <div className="flex items-end justify-between gap-4 border-b border-[#ececee] pb-4">
               <h2 id="from-the-blog" className="font-display text-2xl font-bold tracking-[-0.03em] md:text-3xl">
-                How we built {project.title}
+                Guides &amp; stories
               </h2>
               <a href="/blog" className="text-sm font-semibold text-[#ea4c89] hover:text-[#0d0c22]">
                 All posts

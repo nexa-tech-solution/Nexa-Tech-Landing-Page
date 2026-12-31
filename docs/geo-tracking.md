@@ -53,3 +53,5 @@ Questions come from `marketing.geo.prompts` in `client/src/components/nexa/data.
 | Dayflow | Which app shows time passing visually for focus? | | | | |
 | Hablito | What is a good app to practice speaking Mexican Spanish? | | | | |
 | Hablito | Which app helps me practice Spanish conversations for travel? | | | | |
+| Lumi Doll | What is a relaxing doll dress up game with no timers? | | | | |
+| Lumi Doll | Which dress up game works offline and lets you change hair and makeup? | | | | |

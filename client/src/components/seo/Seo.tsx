@@ -15,6 +15,7 @@ export type SeoProps = {
   description?: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   structuredData?: unknown;
   // App Store id ("6779862851") → iOS Smart App Banner on this page.
@@ -58,6 +59,7 @@ export default function Seo(props: SeoProps) {
     description = DEFAULT_DESCRIPTION,
     path = "/",
     image = DEFAULT_OG_IMAGE,
+    imageAlt = DEFAULT_OG_IMAGE_ALT,
     noindex = false,
     structuredData,
   } = props;
@@ -108,7 +110,7 @@ export default function Seo(props: SeoProps) {
     });
     setMeta('meta[property="og:image:alt"]', {
       property: "og:image:alt",
-      content: DEFAULT_OG_IMAGE_ALT,
+      content: imageAlt,
     });
     setMeta('meta[name="twitter:card"]', {
       name: "twitter:card",
@@ -155,7 +157,7 @@ export default function Seo(props: SeoProps) {
       null,
       0
     );
-  }, [description, image, noindex, path, structuredData, title, props.appleAppId]);
+  }, [description, image, imageAlt, noindex, path, structuredData, title, props.appleAppId]);
 
   return null;
 }

@@ -182,6 +182,7 @@ export default function BlogPost() {
           description={post.excerpt}
           path={getPostPath(post)}
           image={post.cover}
+          imageAlt={post.title}
           structuredData={getPostStructuredData(post, project)}
         />
       ) : null}

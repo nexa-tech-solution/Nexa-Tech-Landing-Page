@@ -49,7 +49,7 @@ function headTags(seo, fallbackPath) {
     `<meta property="og:site_name" content="Nexa Tech" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
-    `<meta property="og:image:alt" content="${esc(seoLib.imageAlt)}" />`,
+    `<meta property="og:image:alt" content="${esc(seo?.imageAlt ?? seoLib.imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
@@ -93,14 +93,16 @@ for (const route of routes) {
 write(path.join(distDir, "404.html"), page(await render("/__not-found__"), "/404"));
 
 // Sitemaps: one per group + an index.
-const today = new Date().toISOString().slice(0, 10);
+// lastmod is only written when we know the real date: search engines ignore it
+// site-wide once it looks like a build timestamp.
+const lastmodTag = (date, indent) => (date ? `\n${indent}<lastmod>${date}</lastmod>` : "");
 const groups = ["pages", "blog", "work"];
 for (const group of groups) {
   const urls = routes
     .filter((r) => r.group === group)
     .map(
       (r) =>
-        `  <url>\n    <loc>${esc(abs(r.path))}</loc>\n    <lastmod>${r.lastmod ?? today}</lastmod>\n  </url>`,
+        `  <url>\n    <loc>${esc(abs(r.path))}</loc>${lastmodTag(r.lastmod, "    ")}\n  </url>`,
     )
     .join("\n");
   write(
@@ -111,7 +113,10 @@ for (const group of groups) {
 write(
   path.join(distDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${groups
-    .map((g) => `  <sitemap>\n    <loc>${esc(abs(`/sitemap-${g}.xml`))}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`)
+    .map((g) => {
+      const newest = routes.filter((r) => r.group === g && r.lastmod).map((r) => r.lastmod).sort().at(-1);
+      return `  <sitemap>\n    <loc>${esc(abs(`/sitemap-${g}.xml`))}</loc>${lastmodTag(newest, "    ")}\n  </sitemap>`;
+    })
     .join("\n")}\n</sitemapindex>\n`,
 );
 

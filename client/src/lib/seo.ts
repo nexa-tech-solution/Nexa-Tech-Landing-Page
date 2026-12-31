@@ -59,7 +59,7 @@ export function getHomeStructuredData() {
       description: project.description,
       url: getAbsoluteUrl(getProjectPath(project)),
       image: getAbsoluteUrl(project.image ?? DEFAULT_OG_IMAGE),
-      applicationCategory: getApplicationCategory(project.category),
+      applicationCategory: getApplicationCategory(project),
       operatingSystem: getOperatingSystem(project),
       keywords: project.marketing?.seo.keywords.join(", "),
     },
@@ -185,7 +185,7 @@ export function getProjectStructuredData(project: Project) {
               codeRepository: listings.find((url) => url.includes("github.com")),
             }
           : {
-              applicationCategory: getApplicationCategory(project.category),
+              applicationCategory: getApplicationCategory(project),
               operatingSystem: getOperatingSystem(project),
               isAccessibleForFree: true,
               ...(project.marketing?.store?.highlights?.length
@@ -213,8 +213,9 @@ function normalizeSiteUrl(value: string) {
   return value.trim().replace(/\/+$/, "");
 }
 
-function getApplicationCategory(category: string) {
-  switch (category) {
+function getApplicationCategory(project: Project) {
+  if (project.isGame) return "GameApplication";
+  switch (project.category) {
     case "Mobile":
       return "Mobile Application";
     case "Extension":
@@ -227,7 +228,7 @@ function getApplicationCategory(category: string) {
 }
 
 // Derived from real store links, so an Android-only app is never labelled iOS.
-function getOperatingSystem(project: Project) {
+export function getOperatingSystem(project: Project) {
   switch (project.category) {
     case "Mobile": {
       const urls = getListingUrls(project).join(" ");
@@ -404,6 +405,8 @@ export function getPostStructuredData(post: Post, project?: Project) {
 }
 
 function getProductType(project: Project) {
+  // Google ignores VideoGame on its own; it has to be paired with an app type.
+  if (project.isGame) return ["MobileApplication", "VideoGame"];
   switch (project.category) {
     case "Library":
       return "SoftwareSourceCode";

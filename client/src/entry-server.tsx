@@ -48,13 +48,17 @@ export async function getRoutes(): Promise<SitemapEntry[]> {
     { path: "/", group: "pages" },
     { path: "/privacy", group: "pages" },
     { path: "/terms", group: "pages" },
-    { path: "/blog", group: "pages", lastmod: posts.map((p) => p.publishedAt).sort().at(-1) },
+    { path: "/blog", group: "pages", lastmod: posts.map((p) => p.updatedAt ?? p.publishedAt).sort().at(-1) },
     ...posts.map((post) => ({
       path: `/blog/${post.slug}`,
       lastmod: post.updatedAt ?? post.publishedAt,
       group: "blog" as const,
     })),
-    ...projects.map((project) => ({ path: getProjectPath(project), group: "work" as const })),
+    ...projects.map((project) => ({
+      path: getProjectPath(project),
+      lastmod: project.updatedAt ?? project.addedAt,
+      group: "work" as const,
+    })),
   ];
 }
 

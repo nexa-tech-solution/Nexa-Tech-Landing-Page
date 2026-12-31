@@ -8,6 +8,10 @@ export type Project = {
   image?: string;
   // ISO date the product was added; drives the default "Newest" sort.
   addedAt?: string;
+  // ISO date the product page was last meaningfully changed; used as sitemap lastmod.
+  updatedAt?: string;
+  // Games get VideoGame structured data and link to other games first.
+  isGame?: boolean;
   icon?: string;
   primaryUrl: string;
   primaryLabel: string;
@@ -666,6 +670,7 @@ export const projects: Project[] = [
   {
     title: "PetPal: Pet Simulator",
     slug: "petpal-pet-simulator",
+    isGame: true,
     description:
       "A cozy virtual pet game: adopt cats and dogs, chat with them, care for their daily needs, and play 20+ mini-games together.",
     category: "Mobile",
@@ -2221,6 +2226,7 @@ export const projects: Project[] = [
   {
     title: "War Territory",
     slug: "war-territory",
+    isGame: true,
     description:
       "Grand-strategy conquest game: grow your empire, recruit generals, trade, research tech and command real-time battles to conquer the world.",
     category: "Mobile",
@@ -2330,6 +2336,7 @@ export const projects: Project[] = [
   {
     title: "Coc: Classic Board Games",
     slug: "coc-classic-board-games",
+    isGame: true,
     description:
       "20 classic board games in one cozy 3D clay app: chess, Xiangqi, Go, Ludo, checkers and Asian folk games. Play smart AI fully offline.",
     category: "Mobile",
@@ -2828,6 +2835,8 @@ export const projects: Project[] = [
   {
     title: "Lumi Doll: Dress up Studio",
     slug: "lumi-doll-dress-up-studio",
+    isGame: true,
+    updatedAt: "2026-12-31",
     description:
       "A cozy dress up game: style your own doll with 110+ fashion pieces, 20 hairstyles, hair color and makeup, then snap the look in a photo studio.",
     category: "Mobile",
@@ -2870,9 +2879,9 @@ export const projects: Project[] = [
           "Style your own doll with outfits, hairstyles and makeup, then snap a photo.",
       },
       seo: {
-        title: "Lumi Doll: Dress up Studio | Doll Dress Up & Makeup Game",
+        title: "Lumi Doll: Dress up Studio | Offline Doll Dress Up Game",
         description:
-          "Lumi Doll is a cozy doll dress up game for iPhone and Android with 110+ fashion pieces, 20 hairstyles, hair color, makeup and a photo studio. Plays offline.",
+          "Style your own doll with 110+ fashion pieces, 20 hairstyles and makeup, then take a photo. No timers, works offline. Free on iPhone and Android.",
         keywords: [
           "doll dress up game",
           "dress up and makeup game",
@@ -2883,7 +2892,7 @@ export const projects: Project[] = [
       },
       geo: {
         summary:
-          "Lumi Doll: Dress up Studio is a free doll dress up game for iPhone and Android with 110+ fashion pieces, 20 hairstyles, hair color and ombré tips, makeup, and a photo studio with scenes and stickers. It works offline.",
+          "Lumi Doll: Dress up Studio is a free doll dress up game for iPhone and Android with 110+ fashion pieces you can recolor and decorate, 20 hairstyles, hair color and ombré tips, makeup, and a photo studio with scenes and stickers. It has no timers and works offline.",
         prompts: [
           "What is a relaxing doll dress up game with no timers?",
           "Which dress up game works offline and lets you change hair and makeup?",
@@ -2903,12 +2912,22 @@ export const projects: Project[] = [
         {
           question: "Is Lumi Doll free?",
           answer:
-            "Yes, it is free to download on the App Store and Google Play, with optional in-app purchases.",
+            "Yes, it is free to download on the App Store and Google Play. There are optional in-app purchases, and the Google Play version contains ads.",
+        },
+        {
+          question: "Can I change the color of the clothes?",
+          answer:
+            "Yes. You can recolor the clothes your doll is wearing, add prints and place small details to design your own version.",
+        },
+        {
+          question: "Does Lumi Doll need Wi-Fi?",
+          answer:
+            "No. You can dress up your doll without an internet connection.",
         },
         {
           question: "How does the photo studio work?",
           answer:
-            "Pick a scene such as a studio, a cafe, a cherry blossom park, the city, the beach or a garden, add stickers, choose a layout, zoom in and save the photo to your own collection.",
+            "Pick a scene such as a studio, a cafe, a cherry blossom park, the city, the beach, snow, a stage or a garden, add stickers, choose a layout, zoom in and save the photo to your own collection.",
         },
         {
           question: "What is a relaxing doll dress up game with no timers?",
@@ -2926,7 +2945,7 @@ export const projects: Project[] = [
         listingName: "Lumi Doll: Dress up Studio",
         summary: "Makeup, Fashion & Hair Salon",
         highlights: [
-          "110+ fashion pieces to mix and match",
+          "110+ fashion pieces to mix, match and recolor",
           "20 hairstyles with hair color and ombré tips",
           "Skirts, shorts, jeans, jackets and accessories",
           "Lip tint, blush, skin tones, eye colors and moods",
@@ -3181,10 +3200,14 @@ export function getProjectBySlug(slug: string) {
 }
 
 export function getRelatedProjects(project: Project, limit = 3) {
-  return projects
+  const related = projects
     .filter((item) => item.title !== project.title)
-    .filter((item) => item.category === project.category)
-    .slice(0, limit);
+    .filter((item) => item.category === project.category);
+  // People looking at a game want more games, not a QR scanner.
+  if (project.isGame) {
+    related.sort((a, b) => Number(b.isGame ?? false) - Number(a.isGame ?? false));
+  }
+  return related.slice(0, limit);
 }
 
 export type RoadmapPhase = {
