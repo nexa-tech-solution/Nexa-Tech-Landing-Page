@@ -39,6 +39,7 @@ type PostMeta = {
   excerpt: string;
   tag: PostTag;
   publishedAt: string;
+  updatedAt?: string;
   author: string;
   cover: string;
   relatedProject?: string;
@@ -46,6 +47,61 @@ type PostMeta = {
 
 // Newest first, as the list endpoint would return them.
 const meta: PostMeta[] = [
+  {
+    slug: "relaxing-dress-up-games-no-timers",
+    title: "Relaxing dress up games with no timers: how to pick one",
+    excerpt:
+      "No countdowns, no contests, no pressure. Seven things to check before you install a dress up game, a two-minute test, and a slow styling routine to try tonight.",
+    tag: "Product",
+    publishedAt: "2026-12-31",
+    author: "Tina",
+    cover: "/blog/relaxing-dress-up-games-no-timers/cover.webp",
+    relatedProject: "lumi-doll-dress-up-studio",
+  },
+  {
+    slug: "valentines-outfit-ideas-dress-up-game",
+    title: "8 Valentine's Day outfit ideas for your dress up doll",
+    excerpt:
+      "Red velvet, berry lace and soft pink knits: eight Valentine's looks to copy, with hair, makeup and a photo scene for each, whether it is a date or a night in.",
+    tag: "Product",
+    publishedAt: "2026-12-31",
+    author: "Tina",
+    cover: "/blog/valentines-outfit-ideas-dress-up-game/cover.webp",
+    relatedProject: "lumi-doll-dress-up-studio",
+  },
+  {
+    slug: "coquette-outfit-ideas-dress-up-game",
+    title: "Coquette outfit ideas for dress up games: 7 looks to copy",
+    excerpt:
+      "Bows, lace, pearls and soft pink. What makes an outfit coquette, seven doll looks to build piece by piece, and how to stop before it gets too much.",
+    tag: "Product",
+    publishedAt: "2026-12-31",
+    author: "Tina",
+    cover: "/blog/coquette-outfit-ideas-dress-up-game/cover.webp",
+    relatedProject: "lumi-doll-dress-up-studio",
+  },
+  {
+    slug: "cherry-blossom-outfit-ideas-dress-up-game",
+    title: "Cherry blossom outfit ideas: 6 spring looks for your doll",
+    excerpt:
+      "Six spring outfits that stand out against pink petals, the colors that disappear into them, and how to take a cherry blossom photo you will want to keep.",
+    tag: "Product",
+    publishedAt: "2026-12-31",
+    author: "Tina",
+    cover: "/blog/cherry-blossom-outfit-ideas-dress-up-game/cover.webp",
+    relatedProject: "lumi-doll-dress-up-studio",
+  },
+  {
+    slug: "cottagecore-outfit-ideas-dress-up-game",
+    title: "Cottagecore outfit ideas for dress up games: 7 cozy looks",
+    excerpt:
+      "Tiered dresses, straw hats, plaid and warm knits. Seven cottagecore looks for your doll, a simple color palette, and how it differs from coquette.",
+    tag: "Product",
+    publishedAt: "2026-12-31",
+    author: "Tina",
+    cover: "/blog/cottagecore-outfit-ideas-dress-up-game/cover.webp",
+    relatedProject: "lumi-doll-dress-up-studio",
+  },
   {
     slug: "how-to-tell-if-a-text-is-a-scam",
     title: "How to tell if a text message is a scam: 8 warning signs",
@@ -64,6 +120,7 @@ const meta: PostMeta[] = [
       "Ten doll outfits to copy, from a cozy cafe date to a snow day, with matching hair, makeup and scenes, plus a simple formula for making your own.",
     tag: "Product",
     publishedAt: "2026-12-26",
+    updatedAt: "2026-12-31",
     author: "Tina",
     cover: "/graphic/lumi-doll-dress-up-studio.webp",
     relatedProject: "lumi-doll-dress-up-studio",
