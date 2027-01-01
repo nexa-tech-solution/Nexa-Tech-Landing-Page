@@ -233,4 +233,20 @@ export const galleries: Record<string, GalleryImage[]> = {
     { src: "/products/safekin-scam-checker/07.webp", width: 720, height: 1280, tone: "#828bb0" },
     { src: "/products/safekin-scam-checker/08.webp", width: 720, height: 1280, tone: "#6b7aad" },
   ],
+  "teleprompter-video-autocue": [
+    { src: "/products/teleprompter-video-autocue/01.webp", width: 720, height: 1280, tone: "#7247a0", alt: 'Script scrolling by voice with the word "simple" highlighted in the teleprompter' },
+    { src: "/products/teleprompter-video-autocue/02.webp", width: 720, height: 1280, tone: "#6f558e", alt: "Recording a video with the script panel next to the front camera" },
+    { src: "/products/teleprompter-video-autocue/03.webp", width: 720, height: 1280, tone: "#6c3c89", alt: "Smart Retake list with two takes of one line and a Record take 3 button" },
+    { src: "/products/teleprompter-video-autocue/04.webp", width: 720, height: 1280, tone: "#534187", alt: "Practice report showing 148 words per minute, hesitations and skipped words" },
+    { src: "/products/teleprompter-video-autocue/05.webp", width: 720, height: 1280, tone: "#754889", alt: "Video editor with sticker tracks and trim, split, speed, filter and ratio tools" },
+  ],
+  "shiftly-shift-planner": [
+    { src: "/products/shiftly-shift-planner/01.webp", width: 720, height: 1565, tone: "#dbb4a2", alt: "Pay screen with an estimated gross of $1,856.23 and a daily estimate chart" },
+    { src: "/products/shiftly-shift-planner/02.webp", width: 720, height: 1565, tone: "#e0b1a0", alt: "Month calendar with color coded shifts and the evening shift for today" },
+    { src: "/products/shiftly-shift-planner/03.webp", width: 720, height: 1565, tone: "#dcae9e", alt: "Week view with a new 8:00 AM to 4:00 PM shift being drawn across a day" },
+    { src: "/products/shiftly-shift-planner/04.webp", width: 720, height: 1565, tone: "#b1828e", alt: "Add shift sheet with Day, Evening, Night and Custom templates" },
+    { src: "/products/shiftly-shift-planner/05.webp", width: 720, height: 1565, tone: "#c390a5", alt: "Next shift card starting at 7:00 PM with a countdown" },
+    { src: "/products/shiftly-shift-planner/06.webp", width: 720, height: 1565, tone: "#e4b7a6", alt: "Pay screen with overtime hours, night hours and the paycheck check" },
+    { src: "/products/shiftly-shift-planner/07.webp", width: 720, height: 1565, tone: "#b58476", alt: "Home screen widget showing a running time clock" },
+  ],
 };

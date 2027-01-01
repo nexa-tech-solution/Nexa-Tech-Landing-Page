@@ -26,6 +26,8 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 | [Dreams: Bedtime Stories](/work/dreams-bedtime-stories) | 23/30 | 24/30 | 93/100 | 49/80 | ✓ |
 | [Lumi Doll: Dress up Studio](/work/lumi-doll-dress-up-studio) | 26/30 | 28/30 | 96/100 | 75/80 | ✓ |
 | [SafeKin: Scam Checker & Alerts](/work/safekin-scam-checker) | 30/30 | 28/30 | 93/100 | 80/80 | ✓ |
+| [Teleprompter: Video & Autocue](/work/teleprompter-video-autocue) | 29/30 | 30/30 | 90/100 | 79/80 | ✓ |
+| [Shiftly: Shift Planner & Pay](/work/shiftly-shift-planner) | 28/30 | 29/30 | 90/100 | 73/80 | ✓ |
 
 ### Tarot Destiny: Daily Reading
 - Title: `Tarot Destiny: Daily Reading`
@@ -165,3 +167,17 @@ Keep this data in sync with what is live in App Store Connect / Play Console.
 - iOS keyword field (deduped, no spaces): `phishing,fraud,qr,code,scanner,text,phone,number,lookup,otp,bank,website,safety,family,senior`
 - Already in title/subtitle (removed): scam, checker
 - Play short description: `Scam checker for texts, links & QR codes. Spot phishing and fraud before you pay`
+
+### Teleprompter: Video & Autocue
+- Title: `Teleprompter: Video & Autocue`
+- Subtitle: `Script that follows your voice`
+- iOS keyword field (deduped, no spaces): `prompter,speech,cue,scroll,record,vlog,presentation,reader,speaker,rehearse,creator,camera`
+- Already in title/subtitle (removed): teleprompter
+- Play short description: `Teleprompter that scrolls as you speak. Record video with script, retake lines.`
+
+### Shiftly: Shift Planner & Pay
+- Title: `Shiftly: Shift Planner & Pay`
+- Subtitle: `Work schedule & hours tracker`
+- iOS keyword field (deduped, no spaces): `calendar,paycheck,overtime,rota,roster,nurse,hourly,wage,clock,in,timesheet,rotation,night`
+- Already in title/subtitle (removed): shift, planner
+- Play short description: `Shift calendar & pay tracker: plan shifts, track hours, see your paycheck`

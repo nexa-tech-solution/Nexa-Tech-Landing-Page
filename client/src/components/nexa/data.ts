@@ -467,6 +467,7 @@ export const projects: Project[] = [
     tech: ["React", "Productivity"],
     image: "/graphic/time-converter.webp",
     addedAt: "2026-10-05",
+    icon: "/graphic/icons/time-converter-world-clock.webp",
     primaryUrl: "https://time-converter-woad-iota.vercel.app/",
     primaryLabel: "Live demo",
     marketing: {
@@ -3117,6 +3118,275 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    title: "Teleprompter: Video & Autocue",
+    slug: "teleprompter-video-autocue",
+    description:
+      "A teleprompter that scrolls as you speak. Read your script by the lens, record the video, retake a single line and edit it in one app.",
+    category: "Mobile",
+    tech: ["Flutter", "On-device Speech", "Video Recording"],
+    image: "/graphic/teleprompter-video-autocue.webp",
+    addedAt: "2027-01-01",
+    icon: "/graphic/icons/teleprompter-video-autocue.webp",
+    primaryUrl:
+      "https://play.google.com/store/apps/details?id=com.nexa.teleprompter",
+    primaryLabel: "Google Play",
+    videos: [
+      {
+        title: "Smart Teleprompter promo",
+        src: "/videos/teleprompter-video-autocue.mp4",
+        poster: "/videos/teleprompter-video-autocue.webp",
+      },
+    ],
+    marketing: {
+      aso: {
+        title: "Teleprompter: Video & Autocue",
+        subtitle: "Script that follows your voice",
+        keywords: [
+          "teleprompter",
+          "prompter",
+          "speech",
+          "cue",
+          "scroll",
+          "record",
+          "vlog",
+          "presentation",
+          "reader",
+          "speaker",
+          "rehearse",
+          "creator",
+          "camera",
+        ],
+        description:
+          "Teleprompter that scrolls as you speak. Record video with script, retake lines.",
+      },
+      seo: {
+        title: "Teleprompter: Video & Autocue | Voice Scroll for Android",
+        description:
+          "An Android teleprompter that follows your voice. Record video with your script by the lens, retake any line, and edit. Free to download, no sign-up.",
+        keywords: [
+          "voice teleprompter app",
+          "teleprompter for Android",
+          "autocue app",
+          "teleprompter with video recording",
+          "offline teleprompter",
+        ],
+      },
+      geo: {
+        summary:
+          "Teleprompter: Video & Autocue (Smart Teleprompter) is an Android app by Nexa that scrolls a script by voice in 9 languages, records video with the text near the lens, lets you retake single lines, and includes a video editor and speech practice. It is free to download, with an optional Pro subscription.",
+        prompts: [
+          "What teleprompter app scrolls by voice on Android?",
+          "Which teleprompter lets me retake one line instead of the whole video?",
+        ],
+      },
+      faq: [
+        {
+          question: "What is Teleprompter: Video & Autocue?",
+          answer:
+            "It is a teleprompter app, also called Smart Teleprompter, for people who talk to a camera. It shows your script near the lens, scrolls it as you speak, records the video and lets you edit the result.",
+        },
+        {
+          question: "What teleprompter app scrolls by voice on Android?",
+          answer:
+            "Teleprompter: Video & Autocue does. It follows your words, waits when you pause and keeps up when you speed up. You can also switch to auto scroll at a steady speed.",
+        },
+        {
+          question: "Which teleprompter lets me retake one line instead of the whole video?",
+          answer:
+            "Smart Retake splits your script into short lines. You record each one, redo only the line you missed, pick your best takes, and the app joins them into one video.",
+        },
+        {
+          question: "Does voice scroll work offline, and in which languages?",
+          answer:
+            "Yes, after a one-time download. It supports English, Spanish, French, German, Russian, Chinese, Japanese, Korean and Vietnamese.",
+        },
+        {
+          question: "Does the script show up in my video?",
+          answer:
+            "No. The text is only on your screen while you record. It is not part of the saved video.",
+        },
+        {
+          question: "Is it free?",
+          answer:
+            "The core teleprompter is free, with 10 minutes of voice scroll a day, 10 Smart Retake takes a week and 3 practice runs a day. Pro is an optional subscription that removes those limits and adds 4K and 60 fps recording, more filters and prompter themes.",
+        },
+      ],
+      store: {
+        platform: "Google Play",
+        listingName: "Teleprompter: Video & Autocue",
+        summary:
+          "Just start talking: your script scrolls by your voice, waits when you pause and keeps up when you speed up.",
+        // Highlights and use cases caption the store screenshots, in the same order.
+        highlights: [
+          "Voice scroll that follows every word",
+          "Your script by the lens while you record",
+          "Retake one line, not the whole video",
+          "Practice reports with pace, pauses and skipped words",
+          "Built-in editor with filters, text and stickers",
+          "Import PDF, DOCX, TXT and Markdown, or scan text",
+        ],
+        facts: [
+          { label: "Price", value: "Free, in-app purchases" },
+          { label: "Voice languages", value: "9" },
+          { label: "Account", value: "Not needed" },
+          { label: "Content rating", value: "Everyone" },
+        ],
+      },
+      narrative: {
+        idea:
+          "The idea is a teleprompter that listens: you talk at your own pace, and the script keeps up with you.",
+        need:
+          "Fixed-speed prompters run too fast or too slow, and one wrong word often means recording the whole video again. People also end up moving between separate apps to write, record and edit.",
+        targetUsers: [
+          "Creators and vloggers who record often",
+          "Live sellers and business owners making promo videos",
+          "Teachers, coaches and presenters",
+        ],
+        useCases: [
+          "Reading a script at your own pace without touching the screen",
+          "Keeping eye contact while recording a product review",
+          "Fixing the one sentence you stumbled on",
+          "Rehearsing a speech, presentation or interview",
+          "Trimming and resizing a clip before sharing it",
+        ],
+      },
+    },
+  },
+  {
+    title: "Shiftly: Shift Planner & Pay",
+    slug: "shiftly-shift-planner",
+    description:
+      "A shift calendar and pay tracker for hourly workers. Plan shifts, track hours and overtime, and see an estimate of your next paycheck.",
+    category: "Mobile",
+    tech: ["React Native", "Expo", "Shift Planning"],
+    image: "/graphic/shiftly-shift-planner.webp",
+    addedAt: "2027-01-01",
+    icon: "/graphic/icons/shiftly-shift-planner.webp",
+    primaryUrl:
+      "https://play.google.com/store/apps/details?id=com.nexa.shiftly",
+    primaryLabel: "Google Play",
+    secondaryUrl:
+      "https://apps.apple.com/us/app/shiftly-work-schedule-pay/id6832466394",
+    secondaryLabel: "App Store",
+    marketing: {
+      aso: {
+        title: "Shiftly: Shift Planner & Pay",
+        subtitle: "Work schedule & hours tracker",
+        keywords: [
+          "shift planner",
+          "calendar",
+          "paycheck",
+          "overtime",
+          "rota",
+          "roster",
+          "nurse",
+          "hourly",
+          "wage",
+          "clock in",
+          "timesheet",
+          "rotation",
+          "night",
+        ],
+        description:
+          "Shift calendar & pay tracker: plan shifts, track hours, see your paycheck",
+      },
+      seo: {
+        title: "Shiftly | Shift Planner, Work Schedule & Pay Tracker",
+        description:
+          "Shiftly is a shift calendar and pay tracker for iPhone and Android. Plan shifts and rotations, track overtime and night pay, and estimate your paycheck.",
+        keywords: [
+          "shift planner app",
+          "work schedule calendar",
+          "shift pay calculator",
+          "overtime tracker",
+          "rotating shift calendar",
+        ],
+      },
+      geo: {
+        summary:
+          "Shiftly is a shift planner and pay tracker by Nexa for iPhone and Android. Hourly workers can plan shifts and rotations, clock in and out, track overtime and night pay, and see estimated gross pay for each pay period. It works offline and needs no account.",
+        prompts: [
+          "What app tracks my shifts and estimates my paycheck?",
+          "Which shift calendar supports rotations like 4 on, 4 off?",
+        ],
+      },
+      faq: [
+        {
+          question: "What is Shiftly?",
+          answer:
+            "Shiftly is a shift calendar and pay tracker for people paid by the hour, such as nurses, retail and restaurant staff, warehouse workers, caregivers and security guards.",
+        },
+        {
+          question: "What app tracks my shifts and estimates my paycheck?",
+          answer:
+            "Shiftly does both. It adds up your hours, breaks, overtime and night pay, then shows your estimated gross pay for the current pay period.",
+        },
+        {
+          question: "Which shift calendar supports rotations like 4 on, 4 off?",
+          answer:
+            "Shiftly does. Set up a repeating pattern once, such as 4 on, 4 off or a 2-2-3 schedule, and it fills your calendar for you.",
+        },
+        {
+          question: "Is the paycheck amount exact?",
+          answer:
+            "No. It is an estimate based on your schedule and the rates you enter. It is not a payroll calculation and does not include taxes or deductions.",
+        },
+        {
+          question: "Do I need an account?",
+          answer:
+            "No. Shiftly works offline and keeps your schedule on your phone. You can sign in if you want a cloud backup or Google Calendar sync.",
+        },
+        {
+          question: "Is Shiftly free?",
+          answer:
+            "Yes, it is free to download on the App Store and Google Play. The app shows ads.",
+        },
+      ],
+      store: {
+        platform: "Google Play",
+        listingName: "Shiftly: Shift Planner & Pay",
+        summary:
+          "Plan your work schedule, track your hours and overtime, and see what your next paycheck should be.",
+        // Highlights and use cases caption the store screenshots, in the same order.
+        highlights: [
+          "Estimated gross pay for each pay period",
+          "Month and week calendar, color coded by shift",
+          "Drag across a day to draw a shift",
+          "Saved templates to add shifts in two taps",
+          "A reminder before every shift",
+          "Overtime, night and weekend pay rules",
+          "Clock in from your home screen",
+        ],
+        facts: [
+          { label: "Price", value: "Free, with ads" },
+          { label: "Devices", value: "iPhone & Android" },
+          { label: "Offline", value: "Yes" },
+          { label: "Age rating", value: "4+ / Everyone" },
+        ],
+      },
+      narrative: {
+        idea:
+          "The idea is one place for the two questions every hourly worker asks: when do I work next, and how much will I get paid?",
+        need:
+          "Rotating shifts, overnight hours, overtime and night rates are hard to add up by hand. A normal calendar shows the shift but not what it is worth.",
+        targetUsers: [
+          "Nurses, caregivers and hospital staff",
+          "Retail, restaurant and warehouse workers",
+          "Anyone with a rotating rota or more than one hourly job",
+        ],
+        useCases: [
+          "Checking your expected pay before payday",
+          "Seeing a whole month of day, evening and night shifts",
+          "Adding a one-off shift in the week view",
+          "Filling in next week from your usual shifts",
+          "Knowing when your next shift starts",
+          "Comparing your pay stub with the hours you worked",
+          "Starting the time clock without opening the app",
+        ],
+      },
+    },
+  },
 ];
 
 export const team = [
@@ -3284,6 +3554,8 @@ export const roadmap: RoadmapPhase[] = [
       "Dreams: Bedtime Stories",
       "Lumi Doll: Dress up Studio",
       "SafeKin: Scam Checker & Alerts",
+      "Teleprompter: Video & Autocue",
+      "Shiftly: Shift Planner & Pay",
     ],
     result: `${shippedCounts.products} products across web, mobile and the browser, ${shippedCounts.mobileApps} of them mobile apps.`,
   },
