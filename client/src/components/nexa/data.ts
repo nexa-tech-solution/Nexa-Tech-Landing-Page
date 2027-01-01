@@ -2837,9 +2837,9 @@ export const projects: Project[] = [
     title: "Lumi Doll: Dress up Studio",
     slug: "lumi-doll-dress-up-studio",
     isGame: true,
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     description:
-      "A cozy dress up game: style your own doll with 110+ fashion pieces, 20 hairstyles, hair color and makeup, then snap the look in a photo studio.",
+      "A cozy dress up game: style your own doll with 250+ pieces, 20+ hairstyles, hair color and makeup, then snap the look in a photo studio.",
     category: "Mobile",
     tech: ["Flutter", "Firebase", "Dress Up Game"],
     image: "/graphic/lumi-doll-dress-up-studio.webp",
@@ -2882,7 +2882,7 @@ export const projects: Project[] = [
       seo: {
         title: "Lumi Doll: Dress up Studio | Offline Doll Dress Up Game",
         description:
-          "Style your own doll with 110+ fashion pieces, 20 hairstyles and makeup, then take a photo. No timers, works offline. Free on iPhone and Android.",
+          "Style your own doll with 250+ pieces, 20+ hairstyles and makeup, then take a photo. No timers, works offline. Free on iPhone and Android.",
         keywords: [
           "doll dress up game",
           "dress up and makeup game",
@@ -2893,7 +2893,7 @@ export const projects: Project[] = [
       },
       geo: {
         summary:
-          "Lumi Doll: Dress up Studio is a free doll dress up game for iPhone and Android with 110+ fashion pieces you can recolor and decorate, 20 hairstyles, hair color and ombré tips, makeup, and a photo studio with scenes and stickers. It has no timers and works offline.",
+          "Lumi Doll: Dress up Studio is a free doll dress up game for iPhone and Android with 250+ pieces you can recolor and decorate, 20+ hairstyles, hair color and ombré tips, makeup, and a photo studio with scenes and stickers. It has no timers and works offline.",
         prompts: [
           "What is a relaxing doll dress up game with no timers?",
           "Which dress up game works offline and lets you change hair and makeup?",
@@ -2938,7 +2938,7 @@ export const projects: Project[] = [
         {
           question: "Which dress up game works offline and lets you change hair and makeup?",
           answer:
-            "Lumi Doll works without internet and includes 20 hairstyles, a palette of hair colors with ombré tips, lip tint, blush, skin tones and eye colors alongside the outfits.",
+            "Lumi Doll works without internet and includes 20+ hairstyles, a palette of hair colors with ombré tips, lip tint, blush, skin tones and eye colors alongside the outfits.",
         },
       ],
       store: {
@@ -2946,8 +2946,8 @@ export const projects: Project[] = [
         listingName: "Lumi Doll: Dress up Studio",
         summary: "Makeup, Fashion & Hair Salon",
         highlights: [
-          "110+ fashion pieces to mix, match and recolor",
-          "20 hairstyles with hair color and ombré tips",
+          "250+ pieces to mix, match and recolor",
+          "20+ hairstyles with hair color and ombré tips",
           "Skirts, shorts, jeans, jackets and accessories",
           "Lip tint, blush, skin tones, eye colors and moods",
           "One-tap shuffle for an instant new look",
